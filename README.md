@@ -30,6 +30,7 @@
       - [Compositor Theme](#Compositor-Theme)
     - [Wallpaper](#Wallpaper)
     - [Panel](#Panel)
+    - [Window switching](#Window-switching)
     - [Conclusion](#Conclusion)
   - [3.d - Desktop Two](#3d---Desktop-Two)
     - [Palette](#Palette)
@@ -478,9 +479,12 @@ this, take the following steps:
 1. Bind the super key in `rc.xml` as shown below.
 2. Reconfigure the compositor (either by selecting Reconfigure in the root menu
    or by issuing the command `labwc -r` in a terminal.
-3. Press the left super key to open wmenu (at the top of the screen)
+3. Press the left super key to open `wmenu` (at the top of the screen)
 4. Type in the command `swaybg -c '#222222'` (or whatever color you prefer) and
    press enter.
+5. Make the setting persistent by adding the same command to `autostart`.
+
+[desktop-one/rc.xml](desktop-one/rc.xml)
 
 ```
   <keyboard>
@@ -491,6 +495,12 @@ this, take the following steps:
   </keyboard>
 ```
 
+[desktop-one/autostart](desktop-one/autostart)
+
+```
+swaybg -c '#141414' &
+```
+
 <img src="img/3-c-020.png" />
 
 ### Panel
@@ -498,19 +508,37 @@ this, take the following steps:
 At this point, a basic desktop has been established. Applications can be
 launched from the root menu, and GTK and Qt applications share a broadly
 consistent appearance. However, it is still quite primitive in that there is no
-persistent indication of which applications are running and no obvious
-indication of the current workspace. The installation of a panel is a simple
-solution to this short-coming. For this desktop, `xfce4-panel` will be used as
-it is widely packaged and easy to setup.
+persistent indication of which applications are running. The installation of a
+panel is a simple solution to this short-coming. For this desktop,
+`xfce4-panel` will be used as it is widely packagedi, easy to setup and follows
+the system wide Gtk theme and therefore blends in well without furthing
+tweaking.
+
+Start the `xfce4-panel` using `wmenu` (which can be started by pressing the
+left super key if the steps in the wallpaper section have been followed). Also
+add `xfce4-panel` to `autostart` as shown below to automatically start the
+panel every time a session is started.
+
+[desktop-one/autostart](desktop-one/autostart)
+
+```
+xfce4-panel &
+```
+
+This is not intended to be a tutorial on configuring the `xfce4-panel`, but the
+screenshots give some pointers which may be helpful.
 
 <img src="img/3-c-030.png" />
 <img src="img/3-c-031.png" />
 <img src="img/3-c-032.png" />
+
+### Window switching
+
 <img src="img/3-c-040.png" />
-<img src="img/3-c-041.png" />
 
 ### Conclusion
 
+<img src="img/3-c-041.png" />
 
 ## 3.d - Desktop Two
 
@@ -520,24 +548,7 @@ Palette based on https://github.com/NLKNguyen/papercolor-theme
 
 /usr/share/foot/themes/paper-color-light
 
-<img src="assets/swatch-eeeeee.png" />
-<img src="assets/swatch-444444.png" />
-<img src="assets/swatch-eeeeee.png" />
-<img src="assets/swatch-af0000.png" />
-<img src="assets/swatch-008700.png" />
-<img src="assets/swatch-5f8700.png" />
-<img src="assets/swatch-0087af.png" />
-<img src="assets/swatch-878787.png" />
-<img src="assets/swatch-005f87.png" />
-<img src="assets/swatch-764e37.png" />
-<img src="assets/swatch-bcbcbc.png" />
-<img src="assets/swatch-d70000.png" />
-<img src="assets/swatch-d70087.png" />
-<img src="assets/swatch-8700af.png" />
-<img src="assets/swatch-d75f00.png" />
-<img src="assets/swatch-d75f00.png" />
-<img src="assets/swatch-4c7a5d.png" />
-<img src="assets/swatch-005faf.png" />
+<img src="assets/swatch-eeeeee.png" /> <img src="assets/swatch-444444.png" /> <img src="assets/swatch-eeeeee.png" /> <img src="assets/swatch-af0000.png" /> <img src="assets/swatch-008700.png" /> <img src="assets/swatch-5f8700.png" /> <img src="assets/swatch-0087af.png" /> <img src="assets/swatch-878787.png" /> <img src="assets/swatch-005f87.png" /> <img src="assets/swatch-764e37.png" /> <img src="assets/swatch-bcbcbc.png" /> <img src="assets/swatch-d70000.png" /> <img src="assets/swatch-d70087.png" /> <img src="assets/swatch-8700af.png" /> <img src="assets/swatch-d75f00.png" /> <img src="assets/swatch-d75f00.png" /> <img src="assets/swatch-4c7a5d.png" /> <img src="assets/swatch-005faf.png" />
 
 # PART 4 - THE ENGINEERING
 
