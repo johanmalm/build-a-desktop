@@ -13,6 +13,7 @@ LDFLAGS += `pkg-config --libs glib-2.0`
 
 PROGS = \
 	generate-toc \
+	strip-code-bookmarks \
 	generate-readme
 
 SRC  = $(wildcard *.c)

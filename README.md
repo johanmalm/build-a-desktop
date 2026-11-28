@@ -33,7 +33,7 @@
     - [Window switching](#Window-switching)
     - [Conclusion](#Conclusion)
   - [3.d - Desktop Two](#3d---Desktop-Two)
-    - [Palette](#Palette)
+  - [3.d - Desktop Three](#3d---Desktop-Three)
 - [PART 4 - THE ENGINEERING](#PART-4---THE-ENGINEERING)
 
 # FOREWORD
@@ -540,15 +540,37 @@ screenshots give some pointers which may be helpful.
 
 <img src="img/3-c-041.png" />
 
+```
+swaybg -c '#141414' &
+xfce4-panel &
+```
+
 ## 3.d - Desktop Two
 
-### Palette
+This work on this desktop has not started yet, but early thoughts indicate:
 
-Palette based on https://github.com/NLKNguyen/papercolor-theme
+- Introduce some scripts to glue components together
+- Palette based on https://github.com/NLKNguyen/papercolor-theme
+- Foot theme /usr/share/foot/themes/paper-color-light
+- Compositor theme: labGutterSnipe
+- Kvantum theme: KvGutterSnipe
+- Gtk theme: Adwaita
+- Icon theme: Zafiro
+- Develop menu to provide something approaching that of BunsenLabs
+- t2play panel
 
-/usr/share/foot/themes/paper-color-light
 
 <img src="assets/swatch-eeeeee.png" /> <img src="assets/swatch-444444.png" /> <img src="assets/swatch-eeeeee.png" /> <img src="assets/swatch-af0000.png" /> <img src="assets/swatch-008700.png" /> <img src="assets/swatch-5f8700.png" /> <img src="assets/swatch-0087af.png" /> <img src="assets/swatch-878787.png" /> <img src="assets/swatch-005f87.png" /> <img src="assets/swatch-764e37.png" /> <img src="assets/swatch-bcbcbc.png" /> <img src="assets/swatch-d70000.png" /> <img src="assets/swatch-d70087.png" /> <img src="assets/swatch-8700af.png" /> <img src="assets/swatch-d75f00.png" /> <img src="assets/swatch-d75f00.png" /> <img src="assets/swatch-4c7a5d.png" /> <img src="assets/swatch-005faf.png" />
+
+## 3.d - Desktop Three
+
+This work on this desktop has not started yet, but early thoughts indicate:
+
+- Palette based on Catppuccin-mocha-blue
+- Kvantum theme: https://github.com/catppuccin/kvantum (catppuccin-mocha-blue)
+- Gtk theme: AUR catppuccin-gtk-theme-mocha (catppuccin-mocha-blue-standard+default)
+- Crystal dock
+- Rofi applets
 
 # PART 4 - THE ENGINEERING
 
