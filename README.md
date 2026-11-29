@@ -215,41 +215,69 @@ considerations identified in parts 1 and 2 of this book.
 ## 3.a - Substrate
 
 A bare-bones Arch Linux installation with labwc will be used as the starting
-point for constructing the desktops in this book.
+point for constructing the desktops in this book. The choice of distribution is
+largely irrelevant in the context of building desktops, and was chosen because:
+(i) I - the author - am quite familiar with it; (ii) it is a rolling release
+distribution containing the latest version of packages which can be quite
+helpful for this exercise; and (iii) it provides a relatively straightforward
+way to establish a minimal system and install only the components needed.
 
-The choice of distribution is largely incidental to the design principles being
-explored. Arch Linux is used here because it provides a relatively
-straightforward way to establish a minimal system and install only the
-components needed.
+This book does not intend to give an in-depth guide on setting up Arch Linux,
+but here are some quick pointers:
 
-The installation was created using `archinstall` from the Arch Linux
-installation image, selecting the labwc profile.
+1. Download the Arch Linux .iso (`archlinux-x86_64.iso`).
+2. Boot the installation image and run `archinstall`.
+3. Under `profile`, select `labwc`
+4. Select a partition and create a user
+5. Reboot
 
-At this point, very few additional packages have been explicitly installed. The
-system provides a functioning graphical session, a compositor and the ability
-to launch applications, but little in the way of a complete desktop experience.
-
-<img src="img/3-a-001.png" />
-
-The following package list illustrates the starting point.
+Qemu can be used if no spare computer is available. Simply take these steps:
 
 ```
-alacritty base grub htop labwc lightdm-gtk-greeter mesa nano seatd sudo vim
-wget xdg-utils
+qemu-img create -f qcow2 archlinux-x86_64.iso.qcow2 16G
+qemu-system-x86_64 -enable-kvm -m 2048 -nic user,model=virtio 
+	-drive file=archlinux-x86_64.iso.qcow2,media=disk,if=virtio \
+	-display gtk -cpu host -vga qxl -cdrom archlinux-x86_64.iso
 ```
 
-<img src="img/3-a-002.png" />
+On subsequent runs, use the same `qemu-system-x86_64` command but leave out
+the `-cdrom` option.
 
-This is enough to get a compositor fired up and run programs, but it does not
-provide much of a desktop. Running `free -h` shows that a mere 408 MiB of
-harddisk space is used.
+This Arch Linux base installation with the "labwc profile" is very minimal and
+has few explicitly installed packages. For anyone coming from distributions
+with big Desktop Environments installed by default, it may not be intuitive
+just how bare-bones the setup is at this point. To explore this further,
+consider the following points:
 
-This starting point should be easy to achieve on many distributions by simply
-installing `labwc` from their repositories and choosing it in the Display
-Manager (graphical login program). However, at this stage there is not a lot
-that meets the eye other than a blank canvas for construction.
+1. Running `free -h` shows that a mere 408 MiB of harddisk space is used.
+2. `df -h` shows that 2.9 GiB is used on `/`
+3. `pacman -S plasma-meta` gives the output below. Doing the same for gnome
+   generates a similar result.
 
-<img src="img/3-a-003.png" />
+```
+Total Download Size:  688.97 MiB
+Total Installed Size: 2500.57 MiB
+```
+
+The substrate contains enough to start the compositor and launch programs, but
+not much more in the way of a desktop.
+
+If your preferred Operating System (OS) is a different one, a position similar
+to that described above should be easily obtained by installing `labwc`.
+Depending on the OS, start the compositor by either choosing it in the Display
+Manager (graphical login program) or running the command `labwc` from the
+command-line screen (TTY).
+
+<img src="img/3-a-001.png" />  
+*Figure 3-a-001: The `archinstall` setup program in which a dedicated `labwc`
+profile can be chosen.*
+
+<img src="img/3-a-002.png" />  
+*Figure 3-a-002: Display Manager SDDM for logging in and starting `labwc`.*
+
+<img src="img/3-a-003.png" />  
+*Figure 3-a-003: When starting `labwc` with not prior configuration, there is
+not a lot that first meets the eye.*
 
 ## 3.b - Base dependencies
 
@@ -303,6 +331,8 @@ installed.
   mousepad              # Gtk3 test client
   thunar                # Gtk3 test client
 ```
+
+The starting point for construction has been reached - a blank canvas.
 
 ## 3.c - Desktop One
 
