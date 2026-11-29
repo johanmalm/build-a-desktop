@@ -159,9 +159,94 @@ This section evaluates design options and begins to down-select technology.
 
 ## 2.a - Design intentions and requirements
 
+The starting point for this book is a particular appreciation of the Linux
+desktop tradition represented by combinations such as Openbox and tint2. There
+is something appealing about these setups: their simplicity, restraint and
+character. They demonstrate that a pleasing and capable desktop need not be
+part of a large, integrated desktop environment.
+
+The intention is to explore that tradition, while making use of the
+possibilities offered by contemporary Wayland software.
+
+The desktops developed in this book will therefore favour: (i) a relatively
+small collection of parts; (ii) a consistent visual language spanning
+applications and desktop components; and (iii) the avoidance of unnecessary
+visual clutter and complexity.
+
+These principles are not intended to impose a particular appearance or
+prescribe a universal desktop design. They establish a starting point from
+which individual design decisions can be made.
+
+Regarding maintainability, some compromises will be made in favour of clarity
+and simplicity. Configuration will often be specified directly rather than
+abstracted into shared settings or variables, making individual examples easier
+to follow.  Similarly, components will generally be configured to work
+independently, avoiding unnecessary dependencies on other components. A more
+mature desktop might benefit from additional abstraction and integration, but
+introducing these too early would obscure the underlying construction and make
+the examples harder to understand.
+
+The emphasis will be on using established, readily available software rather
+than reinventing things unnecessarily.
+
+The objective is to create desktops that are modest in their construction but
+considered in their design.
+
 ## 2.b - Technology stack
 
+The desktop will be built around the Wayland display system, using
+independently developed applications and components wherever practical.
+
+Rather than adopting a single graphical toolkit or framework, the approach is
+to make use of the existing Linux desktop ecosystem. This means combining
+software developed using different technologies, provided that the components
+can work together and contribute to a coherent desktop.
+
+GTK and Qt are particularly important in this respect. Both have
+well-established application ecosystems and are widely used across Linux
+distributions. There is no particular reason to favour one over the other, and
+a desktop should be able to accommodate applications from both without
+compromising its overall appearance.
+
+The same principle applies to other desktop components. Panels, menus,
+launchers, notification services and background utilities need not share an
+implementation language or graphical toolkit. Their suitability is determined
+more by their functionality, integration capabilities, resource requirements
+and visual characteristics than by the technology used to develop them.
+
+Preference will be given to established software that works with standard
+Wayland protocols and existing desktop conventions. This avoids unnecessary
+development and makes it possible to draw upon a broad range of readily
+available components.
+
+The resulting technology stack is deliberately heterogeneous. Its coherence
+should come from the way the components are selected, configured and
+integrated, rather than from requiring them to share a common implementation.
+
 ## 2.c - Distribution
+
+For the practical examples in this book, Arch Linux will be used as the
+underlying distribution.
+
+There are several reasons for this choice. Arch provides a relatively minimal
+starting point, allowing the desktop to be assembled without first having to
+remove or work around the assumptions of a preconfigured desktop environment.
+Its rolling-release model also makes recent versions of Wayland software
+readily available, which is useful when working with a rapidly evolving
+ecosystem.
+
+The package manager and the Arch User Repository provide access to a broad
+range of software. This is particularly helpful when assembling a desktop from
+components that may not all be available in the official repositories.
+
+Arch is not a requirement, however. The principles and much of the
+configuration presented here should apply to other distributions that provide
+suitable Wayland support and access to the required software. The choice of
+distribution is primarily a practical decision: it provides the substrate on
+which the desktop will be built.
+
+The intention is to keep that substrate as small as reasonably possible, adding
+only what is needed as the desktop takes shape.
 
 ## 2.d - Compositor
 
@@ -349,7 +434,7 @@ dark greys, with white and mid-grey for contrast. It draws inspiration from
 Adwaita-Dark and KvGnomeDark, which will be examined later. The same palette is
 reflected in the labTeallach compositor theme.
 
-<img src="assets/swatch-282828.png" alt="#282828" /> <img src="assets/swatch-2e2e2e.png" alt="#2e2e2e" /> <img src="assets/swatch-303030.png" alt="#303030" /> <img src="assets/swatch-353535.png" alt="#353535" /> <img src="assets/swatch-505050.png" alt="#505050" /> <img src="assets/swatch-909090.png" alt="#909090" /> <img src="assets/swatch-ffffff.png" alt="#ffffff" />
+![](assets/swatch-282828.png) ![](assets/swatch-2e2e2e.png) ![](assets/swatch-303030.png) ![](assets/swatch-353535.png) ![](assets/swatch-505050.png) ![](assets/swatch-909090.png) ![](assets/swatch-ffffff.png)
 
 | color     | purpose                |
 | --------- | ---------------------- |
@@ -399,8 +484,13 @@ without re-starting the compositor.
 The menu is accessed using the configured root-menu binding which is
 right-clicking the desktop by default.
 
-<img src="img/3-c-001.png" />
-<img src="img/3-c-003.png" />
+![](img/3-c-001.png)\
+*Figure 3-c-001: Compositor root menu including applications installed on the
+system. The "Applications" submenu was generated by `labwc-menu-generator`.*
+
+![](img/3-c-003.png)\
+*Figure 3-c-003: Setting keyboard layout using the labwc GUI configuration
+tool `labwc-tweaks`.*
 
 ### Themes and fonts
 
@@ -424,8 +514,14 @@ using Gtk and Qt look raw and different. The screenshots below show:
 - `pcmanfm-qt` (Qt6)
 - `thunar` (Gtk3)
 
-<img src="img/3-c-004.png" />
-<img src="img/3-c-005.png" />
+![](img/3-c-004.png)\
+*Figure 3-c-004: Application toolkits in their raw default state before Gtk/Qt
+widget and icons themes have been set. Top-left: `mousepad` (Gtk3); top-right:
+`featherpad` (Qt6); bottom-left: `gnome-text-editor` (Gtk4).*
+
+![](img/3-c-005.png)\
+*Figure 3-c-005: Application before Gtk/Qt widget and icons themes have been
+set. Top-left: `pcmanfm-qt` (Qt6); bottom-right: `thunar` (Gtk3).*
 
 #### Qt Theme
 
@@ -446,9 +542,14 @@ Set the Qt theme by taking the following steps:
 5. Also set `DejaVu Sans 10` under the "Font" tab.
 6. Open `kvantummanager` and select the `KvGnomeDark` theme.
 
-<img src="img/3-c-010.png" />
-<img src="img/3-c-011.png" />
-<img src="img/3-c-012.png" />
+![](img/3-c-010.png)\
+*Figure 3-c-010: Setting "style" in Qt Configuration Tool (`qt6ct`).*
+
+![](img/3-c-011.png)\
+*Figure 3-c-011: Setting icon theme in `qt6ct`.*
+
+![](img/3-c-012.png)\
+*Figure 3-c-012: Setting kvantum theme in Kvantum Manager (`kvantummanager`).*
 
 #### Gtk Theme
 
@@ -484,7 +585,10 @@ smiply use `labwc-tweaks` to set:
 - Theme `labTeallach`
 - Icon theme `Papirus-Dark`
 
-<img src="img/3-c-014.png" />
+![](img/3-c-014.png)\
+*Figure 3-c-014: Center: `labwc-tweaks` (Qt6); top-right: `mousepad` (Gtk3)
+with themes set. Gtk3 is using `Adwaita-dark`, Qt6 is using `KvGnomeDark` and
+labwc is using `labTeallach`.*
 
 ### Wallpaper
 
@@ -526,7 +630,8 @@ this, take the following steps:
 swaybg -c '#141414' &
 ```
 
-<img src="img/3-c-020.png" />
+![](img/3-c-020.png)
+*Figure 3-c-020: Showing launcher `wmenu` along the top edge.*
 
 ### Panel
 
@@ -553,17 +658,31 @@ xfce4-panel &
 This is not intended to be a tutorial on configuring the `xfce4-panel`, but the
 screenshots give some pointers which may be helpful.
 
-<img src="img/3-c-030.png" />
-<img src="img/3-c-031.png" />
-<img src="img/3-c-032.png" />
+![](img/3-c-030.png)\
+*Figure 3-c-030: `xfce4-panel` with default configuration. Panel1 along the top
+has the applications menu open.*
+
+![](img/3-c-031.png)\
+*Figure 3-c-031: The `xfce4-panel` context menu has been opened by right-
+clicking on the panel. The panel can be configured by selecting "Panel
+Preferences".*
+
+![](img/3-c-032.png)\
+*Figure 3-c-032: The `xfce4-panel` is being configured. Panel1 has been
+removed.  Panel2 has been changed to only show items "Window Buttons" and
+"Clock" with separators to space out the items. The first separator has
+`Expand` enabled so that the clock is positioned at the far right.*
 
 ### Window switching
 
-<img src="img/3-c-040.png" />
+![](img/3-c-040.png)\
+*Figure 3-c-040: Default window-switcher On Screen Display (OSD) at the centre
+of the screen. This is shown when cycling windows by pressing Alt-Tab.*
 
 ### Conclusion
 
-<img src="img/3-c-041.png" />
+![](img/3-c-041.png)\
+*Figure 3-c-040: The final state of Desktop One.*
 
 ```
 swaybg -c '#141414' &
@@ -572,9 +691,11 @@ xfce4-panel &
 
 ## 3.d - Desktop Two
 
-This work on this desktop has not started yet, but early thoughts indicate:
+This work on this desktop has not started yet, but early thoughts include:
 
 - Introduce some scripts to glue components together
+- Give further thought to visual language. Explore areas like drop-shadows
+  where it is challenging to achieve consistency.
 - Palette based on https://github.com/NLKNguyen/papercolor-theme
 - Foot theme /usr/share/foot/themes/paper-color-light
 - Compositor theme: labGutterSnipe
@@ -584,12 +705,11 @@ This work on this desktop has not started yet, but early thoughts indicate:
 - Develop menu to provide something approaching that of BunsenLabs
 - t2play panel
 
-
-<img src="assets/swatch-eeeeee.png" /> <img src="assets/swatch-444444.png" /> <img src="assets/swatch-eeeeee.png" /> <img src="assets/swatch-af0000.png" /> <img src="assets/swatch-008700.png" /> <img src="assets/swatch-5f8700.png" /> <img src="assets/swatch-0087af.png" /> <img src="assets/swatch-878787.png" /> <img src="assets/swatch-005f87.png" /> <img src="assets/swatch-764e37.png" /> <img src="assets/swatch-bcbcbc.png" /> <img src="assets/swatch-d70000.png" /> <img src="assets/swatch-d70087.png" /> <img src="assets/swatch-8700af.png" /> <img src="assets/swatch-d75f00.png" /> <img src="assets/swatch-d75f00.png" /> <img src="assets/swatch-4c7a5d.png" /> <img src="assets/swatch-005faf.png" />
+![](assets/swatch-eeeeee.png) ![](assets/swatch-444444.png) ![](assets/swatch-eeeeee.png) ![](assets/swatch-af0000.png) ![](assets/swatch-008700.png) ![](assets/swatch-5f8700.png) ![](assets/swatch-0087af.png) ![](assets/swatch-878787.png) ![](assets/swatch-005f87.png) ![](assets/swatch-764e37.png) ![](assets/swatch-bcbcbc.png) ![](assets/swatch-d70000.png) ![](assets/swatch-d70087.png) ![](assets/swatch-8700af.png) ![](assets/swatch-d75f00.png) ![](assets/swatch-d75f00.png) ![](assets/swatch-4c7a5d.png) ![](assets/swatch-005faf.png)
 
 ## 3.d - Desktop Three
 
-This work on this desktop has not started yet, but early thoughts indicate:
+This work on this desktop has not started yet, but early thoughts include:
 
 - Palette based on Catppuccin-mocha-blue
 - Kvantum theme: https://github.com/catppuccin/kvantum (catppuccin-mocha-blue)
