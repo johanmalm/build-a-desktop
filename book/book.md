@@ -230,7 +230,7 @@ Depending on the OS, start the compositor by either choosing it in the Display
 Manager (graphical login program) or running the command `labwc` from the
 command-line screen (TTY).
 
-![](img src="img/3-a-001.png")\
+![img/3-a-001.png](img/3-a-001.png)\
 *Figure 3-a-001: The `archinstall` setup program in which a dedicated `labwc`
 profile can be chosen.*
 
