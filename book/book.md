@@ -1,19 +1,4 @@
-# FOREWORD
-
-A computer desktop is an unusual kind of artefact. It is something that many
-people use every day, often for hours at a time, yet rarely consider as a thing
-in its own right.
-
-Some might think of desktops in terms of the software that they consist of,
-like window managers, panels, menus, launchers and applications. Yet the
-desktop is more than the sum of these parts. It is an environment that has been
-designed, assembled and shaped to provide a particular experience.
-
-Building a desktop is therefore both a design activity and an engineering
-exercise. It involves questions of aesthetics, usability and personal taste,
-alongside questions of architecture, integration and technical implementation.
-
-This book explores both sides of that activity.
+# PREFACE
 
 # PART 1 - THE CRAFT
 
@@ -22,36 +7,36 @@ way.
 
 ## 1.a - What is a desktop?
 
-A desktop is the interactive environment through which a person engages with
-and makes use of a computer. It brings together visual presentation,
-interaction mechanisms, applications, tools and services to provide a coherent
-and usable working environment.
+A computer desktop is the interactive environment through which a person
+engages with and makes use of a computer. It brings together visual
+presentation, interaction mechanisms, applications, tools and services to
+provide a coherent and usable working environment.
 
-A desktop is not necessarily a single application or software package. It is an
-assembled system whose constituent parts collectively provide the environment
-in which a person works.
+A desktop is an unusual kind of artefact - something that many people use every
+day, often for hours at a time, yet rarely consider as a thing in its own
+right. Some might think of desktops in terms of the software that they consist
+of, like window managers, panels, menus, launchers and applications. Yet the
+desktop is more than the sum of these parts. It is an environment that has been
+designed, assembled and shaped to provide a particular experience.
 
-The desktop is the experience that the user encounters, rather than simply the
-software that implements it.
-
-This distinction is important. A desktop may depend on applications and
-services that it neither owns nor implements. Its coherence comes from how
-these elements are brought together, how they interact and how they are
-presented to the user.
+Building a desktop is therefore both a design activity and an engineering
+exercise. It involves questions of aesthetics, usability and personal taste,
+alongside questions of architecture, integration and technical implementation.
 
 ## 1.b - Desktop-crafting as an artform
 
 A desktop is something that is crafted. It is designed and assembled, its
 behaviour is shaped, its shortcomings are observed and it is refined over time.
-The end result is not just a collection of software packages, but an
-environment and place.
 
 Desktop design is also an art. There are questions of taste, proportion,
 rhythm, consistency and character that cannot be resolved through functional
 requirements alone.
 
-There is no single correct desktop. There are, however, better and worse ways
-of realising a particular design intention.
+There is no single correct desktop, but possibly better and worse ways of
+realising particular design intentions.
+
+The craft may even be likened to poetry in the sense that it is a dissenting
+artform, particularly when seeking beauty in non-mainstream setups.
 
 ## 1.c - The difference between customisation and design
 
@@ -72,25 +57,16 @@ belong together.
 
 It is therefore useful to establish a visual language relatively early, rather
 than treating appearance as something to address after functionality is
-complete.
-
-This might consider:
-
-- Fonts
-- Colour palette
-- Spacing and alignment rules
-- Iconography
-- Window decoration
-- Panel dimensions and positioning
-- Surface shapes, borders and shadows
-- Interaction states, including hover, focus, active and disabled
-- Animation principles
+complete. This might consider: (i) fonts; (ii) colour palette; (iii) spacing
+and alignment rules; (iv) iconography; (v) window decoration; (vi) panel
+dimensions and positioning; (vii) surface shapes, borders and shadows; (viii)
+interaction states, including hover, focus, active and disabled; and (ix)
+animation principles.
 
 These are not independent styling decisions. They form a set of relationships
-that should be applied consistently.
-
-For example, a panel, menu, notification and settings window should not
-independently invent their own spacing, corner radii, typography and colours.
+that should be applied consistently. For example, a panel, menu, notification
+and settings window should not independently invent their own spacing, corner
+radii, typography and colours.
 
 The objective is not uniformity for its own sake, but a recognisable and
 coherent visual language.
@@ -107,7 +83,7 @@ Each addition also introduces something that must be maintained, understood and
 integrated into the overall experience.
 
 This does not mean that minimalism is an objective. Sometimes there is beauty
-in simplicity, and sometimes a more elaborate solution is appropriate. What
+in simplicity, and othertimes a more elaborate solution is appropriate. What
 matters is that the choices are deliberate and that the resulting desktop has a
 recognisable character.
 
@@ -234,10 +210,10 @@ command-line screen (TTY).
 *Figure 3-a-001: The `archinstall` setup program in which a dedicated `labwc`
 profile can be chosen.*
 
-<img src="img/3-a-002.png" />  
+![](img/3-a-002.png)\
 *Figure 3-a-002: Display Manager SDDM for logging in and starting `labwc`.*
 
-<img src="img/3-a-003.png" />  
+![](img/3-a-003.png)\
 *Figure 3-a-003: When starting `labwc` with not prior configuration, there is
 not a lot that first meets the eye.*
 
