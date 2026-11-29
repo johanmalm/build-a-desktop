@@ -1,5 +1,24 @@
 # PREFACE
 
+As the original author of the Wayland compositor `labwc`, I have occasionally
+encountered questions along the lines of: "Is there a guide to setting up the
+desktop?"
+
+It is an understandable question. I have experienced it myself: firing up a
+mainstream Linux distribution, installing `labwc`, holding my breath, only to
+be greeted by a black screen and an austere-looking context menu. Most widely
+distributed compositors, by comparison, come with at least some modest desktop
+provisions, such as a bar or panel, and perhaps a default wallpaper.
+
+But I think there is a distinction between setting up a compositor and building
+a desktop. The latter involves considerably more than configuring the
+compositor or adding a few components to an `autostart` file. It is about
+selecting, integrating and refining a collection of independent components to
+create a coherent working environment.
+
+This book is an attempt to explore that process: desktop construction as both a
+design activity and an engineering discipline.
+
 # PART 1 - THE CRAFT
 
 This section discusses the craft of desktop building in a technology agnostic
