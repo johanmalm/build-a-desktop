@@ -12,6 +12,4 @@ gsettings set org.gnome.desktop.interface monospace-font-name 'DejaVu Sans Mono 
 gsettings set org.gnome.desktop.wm.preferences titlebar-font 'DejaVu Sans 10'
 ##! [0]
 
-##![1]
 kvantummanager --set KvGnomeDark
-##![1]

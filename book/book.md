@@ -377,23 +377,7 @@ is used to search the system for installed programs.
 Create `~/.config/labwc/menu.xml`:
 
 ```XML
-<openbox_menu>
-<menu id="root-menu">
-  <menu id="Applications" label="Applications" execute="labwc-menu-generator -p -n" />
-  <separator />
-  <item label="Reconfigure">
-    <action name="Reconfigure" />
-  </item>
-  <item label="Exit">
-    <action name="If">
-      <prompt message="Do you really want to exit the compositor?" />
-      <then>
-        <action name="Exit" />
-      </then>
-    </action>
-  </item>
-</menu>
-</openbox_menu>
+@exec:./src/strip-code-bookmarks desktop-one/menu.xml
 ```
 
 Then run the command `labwc -r` to load the menu, and launch `labwc-tweaks` and
@@ -535,14 +519,11 @@ this, take the following steps:
 
 ### Panel
 
-At this point, a basic desktop has been established. Applications can be
-launched from the root menu, and GTK and Qt applications share a broadly
-consistent appearance. However, it is still quite primitive in that there is no
-persistent indication of which applications are running. The installation of a
-panel is a simple solution to this short-coming. For this desktop,
-`xfce4-panel` will be used as it is widely packagedi, easy to setup and follows
-the system wide Gtk theme and therefore blends in well without furthing
-tweaking.
+There is not yet any persistent indication of which applications are running.
+The installation of a panel is a simple solution to this short-coming. For this
+desktop, `xfce4-panel` will be used as it is widely packagedi, easy to setup
+and follows the system wide Gtk theme and therefore blends in well without
+furthing tweaking.
 
 Start the `xfce4-panel` using `wmenu` (which can be started by pressing the
 left super key if the steps in the wallpaper section have been followed). Also
@@ -579,12 +560,53 @@ of the screen. This is shown when cycling windows by pressing Alt-Tab.*
 
 ### Conclusion
 
-![](img/3-c-041.png)\
-*Figure 3-c-040: The final state of Desktop One.*
+At this point, a basic desktop has been established. Applications can be
+launched from the root menu, GTK and Qt applications share a broadly consistent
+appearance, and a panel shows the state of open programs.
+
+Configuration has been keep minimalist and without abstraction to help the
+reader grok the setup.
+
+It may feel like there were many steps involved in setting up this desktop, but
+with the exception of setting style `kvantum` in `qt6ct`, they can all be
+repeated from the command line by executing these commands from the
+`desktop-one/` directory:
+
+1. `./bootstrap.sh`
+2. `cp rc.xml menu.xml autostart environment ~/.config/labwc/`
+
+[desktop-one/bootstrap.sh](desktop-one/bootstrap.sh)
+
+```
+@exec:./src/strip-code-bookmarks desktop-one/bootstrap.sh
+```
+
+[desktop-one/rc.xml](desktop-one/rc.xml)
+
+```
+@exec:./src/strip-code-bookmarks desktop-one/rc.xml
+```
+
+[desktop-one/autostart](desktop-one/autostart)
 
 ```
 @exec:./src/strip-code-bookmarks desktop-one/autostart
 ```
+
+[desktop-one/menu.xml](desktop-one/menu.xml)
+
+```
+@exec:./src/strip-code-bookmarks desktop-one/menu.xml
+```
+
+[desktop-one/environment](desktop-one/environment)
+
+```
+@exec:./src/strip-code-bookmarks desktop-one/environment
+```
+
+![](img/3-c-041.png)\
+*Figure 3-c-040: The final state of Desktop One.*
 
 ## 3.d - Desktop Two
 
@@ -600,7 +622,8 @@ This work on this desktop has not started yet, but early thoughts include:
 - Gtk theme: Adwaita
 - Icon theme: Zafiro
 - Develop menu to provide something approaching that of BunsenLabs
-- t2play panel
+- ironbar
+- https://codeberg.org/mbitsnbites/minibar
 
 ![](assets/swatch-eeeeee.png) ![](assets/swatch-444444.png) ![](assets/swatch-eeeeee.png) ![](assets/swatch-af0000.png) ![](assets/swatch-008700.png) ![](assets/swatch-5f8700.png) ![](assets/swatch-0087af.png) ![](assets/swatch-878787.png) ![](assets/swatch-005f87.png) ![](assets/swatch-764e37.png) ![](assets/swatch-bcbcbc.png) ![](assets/swatch-d70000.png) ![](assets/swatch-d70087.png) ![](assets/swatch-8700af.png) ![](assets/swatch-d75f00.png) ![](assets/swatch-d75f00.png) ![](assets/swatch-4c7a5d.png) ![](assets/swatch-005faf.png)
 

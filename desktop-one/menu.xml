@@ -1,17 +1,10 @@
 <openbox_menu>
 <menu id="root-menu">
+<!-- [0] -->
   <menu id="Applications" label="Applications" execute="labwc-menu-generator -p -n" />
+<!-- [0] -->
   <separator />
-  <item label="Reconfigure">
-    <action name="Reconfigure" />
-  </item>
-  <item label="Exit">
-    <action name="If">
-      <prompt message="Do you really want to exit the compositor?" />
-      <then>
-        <action name="Exit" />
-      </then>
-    </action>
-  </item>
+  <item label="Reconfigure" name.action="Reconfigure" />
+  <item label="Exit" name.action="Exit" />
 </menu>
 </openbox_menu>

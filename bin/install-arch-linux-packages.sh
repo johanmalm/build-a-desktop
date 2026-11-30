@@ -16,6 +16,7 @@ packages=(
   slurp                 # tool to select screen region
   wf-recorder           # screen recorder
   wl-clipboard          # clipboard tools like wl-copy
+  hyprpicker            # colour picker
 
   wmenu                 # simple application launcher
   rofi                  # advanced application launcher
