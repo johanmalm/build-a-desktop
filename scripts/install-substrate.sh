@@ -29,22 +29,9 @@ packages=(
   papirus-icon-theme    # icon theme
   gnome-themes-extra    # needed to enable Adwaita-dark
 
-  git
-  man
-  gcc
-  pkg-config
-  gnome-keyring
-  bash-completion
-  mc
-  pandoc
-
   lximage-qt            # LXQt image viewer
   featherpad            # LXQt text editor
   pcmanfm-qt            # LXQt file manager
-
-  gnome-text-editor     # Gtk4 test client
-  mousepad              # Gtk3 test client
-  thunar                # Gtk3 test client
 ##! [0]
 )
 

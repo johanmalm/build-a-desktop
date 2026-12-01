@@ -365,7 +365,7 @@ A few more base package are needed to create a very simple desktop. The
 instructions in "Desktop One" assume that the ones listed below have been
 installed.
 
-[bin/install-arch-linux-packages.sh](bin/install-arch-linux-packages.sh)
+[scripts/install-substrate.sh](scripts/install-substrate.sh)
 
 ```
   labwc-themes          # themes for graphics like titlebar and window-swticher
@@ -395,22 +395,9 @@ installed.
   papirus-icon-theme    # icon theme
   gnome-themes-extra    # needed to enable Adwaita-dark
 
-  git
-  man
-  gcc
-  pkg-config
-  gnome-keyring
-  bash-completion
-  mc
-  pandoc
-
   lximage-qt            # LXQt image viewer
   featherpad            # LXQt text editor
   pcmanfm-qt            # LXQt file manager
-
-  gnome-text-editor     # Gtk4 test client
-  mousepad              # Gtk3 test client
-  thunar                # Gtk3 test client
 ```
 
 The starting point for construction has been reached - a blank canvas.
@@ -437,15 +424,15 @@ reflected in the labTeallach compositor theme.
 
 ![](assets/swatch-282828.png) ![](assets/swatch-2e2e2e.png) ![](assets/swatch-303030.png) ![](assets/swatch-353535.png) ![](assets/swatch-505050.png) ![](assets/swatch-909090.png) ![](assets/swatch-ffffff.png)
 
-| color     | purpose                |
-| --------- | ---------------------- |
-| `#282828` | Main background        |
-| `#2e2e2e` | Secondary background   |
-| `#303030` | Surface                |
-| `#353535` | Raised surface         |
-| `#505050` | Borders and separators |
-| `#909090` | Secondary text         |
-| `#ffffff` | Primary text           |
+There is no hard or fast rule on applicability, but the usage is approximately:
+
+- `#282828` Primary background (e.g. active window titlebar)
+- `#2e2e2e` Secondary background
+- `#303030` Primary surface (e.g.window background)
+- `#353535` Secondary surface
+- `#505050` Borders and separators
+- `#909090` Secondary text
+- `#ffffff` Primary text
 
 ### Initial steps
 
@@ -514,6 +501,17 @@ widget and icons themes have been set. Top-left: `mousepad` (Gtk3); top-right:
 ![](img/3-c-005.png)\
 *Figure 3-c-005: Application before Gtk/Qt widget and icons themes have been
 set. Top-left: `pcmanfm-qt` (Qt6); bottom-right: `thunar` (Gtk3).*
+
+Note: In addition to the applications installed in the "Base dependencies"
+section, the following packages were used for the above screenshots.
+
+[scripts/install-test-clients.sh](scripts/install-test-clients.sh)
+
+```
+  gnome-text-editor     # To check Gtk4 theme
+  mousepad              # To check Gtk3 theme
+  thunar                # To check Gtk3 icons
+```
 
 #### Qt Theme
 
@@ -670,20 +668,23 @@ of the screen. This is shown when cycling windows by pressing Alt-Tab.*
 
 ### Conclusion
 
-At this point, a basic desktop has been established. Applications can be
-launched from the root menu, GTK and Qt applications share a broadly consistent
-appearance, and a panel shows the state of open programs.
+At this point, "Desktop One" has been built. Applications can be launched from
+the root menu, GTK and Qt applications share a broadly consistent appearance,
+and a panel shows the state of open applications.
 
-Configuration has been keep minimalist and without abstraction to help the
-reader grok the setup.
+Configuration has been kept deliberately minimal, with little abstraction, to
+make it easier to understand how the various components fit together.
 
-It may feel like there were many steps involved in setting up this desktop, but
-with the exception of setting style `kvantum` in `qt6ct`, they can all be
-repeated from the command line by executing these commands from the
-`desktop-one/` directory:
+Although it may feel like there were quite a few steps involved in building
+this desktop, almost everything can be recreated from the command line. The
+only exception is selecting the Kvantum style in `qt6ct`.
+
+From the `desktop-one/` directory, run:
 
 1. `./bootstrap.sh`
 2. `cp rc.xml menu.xml autostart environment ~/.config/labwc/`
+
+The configuration files are reproduced below for references:
 
 [desktop-one/bootstrap.sh](desktop-one/bootstrap.sh)
 
@@ -749,6 +750,9 @@ QT_QPA_PLATFORMTHEME=qt6ct
 ![](img/3-c-041.png)\
 *Figure 3-c-040: The final state of Desktop One.*
 
+With this foundation in place, more sophisticated aspects of desktop crafting
+will be explored in the next section.
+
 ## 3.d - Desktop Two
 
 This work on this desktop has not started yet, but early thoughts include:
@@ -775,6 +779,7 @@ This work on this desktop has not started yet, but early thoughts include:
 - Palette based on Catppuccin-mocha-blue
 - Kvantum theme: https://github.com/catppuccin/kvantum (catppuccin-mocha-blue)
 - Gtk theme: AUR catppuccin-gtk-theme-mocha (catppuccin-mocha-blue-standard+default)
+- Build compositor theme from scratch
 - Crystal dock
 - Rofi applets
 
