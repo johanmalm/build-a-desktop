@@ -29,7 +29,7 @@ way.
 A computer desktop is the interactive environment through which a person
 engages with and makes use of a computer. It brings together visual
 presentation, interaction mechanisms, applications, tools and services to
-provide a coherent and usable working environment.
+provide a coherent and usable working medium.
 
 A desktop is an unusual kind of artefact - something that many people use every
 day, often for hours at a time, yet rarely consider as a thing in its own
@@ -92,14 +92,14 @@ coherent visual language.
 
 ## 1.d - Coherence and restraint
 
-The desktop is the experience the user actually encounters. Its quality is
-determined not by the merits of individual components, but by how well they
-work together.
+As explored in previous sections, the desktop can be thought of as the
+experience the user actually encounters. Its quality is not solely determined
+by the merits of individual components, but by how well they work together.
 
-A desktop does not improve simply because another feature has been added. Every
-component creates relationships, dependencies and potential inconsistencies.
-Each addition also introduces something that must be maintained, understood and
-integrated into the overall experience.
+Furthermore, a desktop does not improve simply because another feature has been
+added. Every component creates relationships, dependencies and potential
+inconsistencies. Each addition also introduces something that must be
+maintained, understood and integrated into the overall experience.
 
 This does not mean that minimalism is an objective. Sometimes there is beauty
 in simplicity, and othertimes a more elaborate solution is appropriate. What
@@ -109,11 +109,12 @@ recognisable character.
 There is also an important distinction between the expression of taste and the
 imposition of taste. A desktop can be an expression of personal preference,
 while the software components that support it need not impose their authors'
-preferences on everyone else.
+preferences on everyone else. When down-selecting components, this perspective
+may encourage freedom of customisation as a criteria.
 
-Coherence is not achieved by making everything identical. It comes from
-establishing appropriate relationships between the parts, and ensuring that
-they collectively serve the intended experience.
+To conclude, coherence is not achieved by making everything identical. It comes
+from establishing appropriate relationships between the parts, and ensuring
+that they collectively serve the intended experience.
 
 # PART 2 - THE FOUNDATION
 
@@ -121,23 +122,29 @@ This section evaluates design options and begins to down-select technology.
 
 ## 2.a - Design intentions and requirements
 
+The objective is to create desktops that are modest in their construction but
+considered in their design.
+
+### Openbox and tint2 tradition
+
 The starting point for this book is a particular appreciation of the Linux
 desktop tradition represented by combinations such as Openbox and tint2. There
 is something appealing about these setups: their simplicity, restraint and
 character. They demonstrate that a pleasing and capable desktop need not be
-part of a large, integrated desktop environment.
+part of a large, integrated desktop environment. The intention is to explore
+that tradition, while making use of the possibilities offered by contemporary
+Wayland software.
 
-The intention is to explore that tradition, while making use of the
-possibilities offered by contemporary Wayland software.
+### Simplicity
 
 The desktops developed in this book will therefore favour: (i) a relatively
 small collection of parts; (ii) a consistent visual language spanning
 applications and desktop components; and (iii) the avoidance of unnecessary
-visual clutter and complexity.
+visual clutter and complexity. These principles are not intended to impose a
+particular appearance or prescribe a universal desktop design. They establish a
+starting point from which individual design decisions can be made.
 
-These principles are not intended to impose a particular appearance or
-prescribe a universal desktop design. They establish a starting point from
-which individual design decisions can be made.
+### Pedagogy
 
 Regarding maintainability, some compromises will be made in favour of clarity
 and simplicity. Configuration will often be specified directly rather than
@@ -148,44 +155,9 @@ mature desktop might benefit from additional abstraction and integration, but
 introducing these too early would obscure the underlying construction and make
 the examples harder to understand.
 
-The emphasis will be on using established, readily available software rather
-than reinventing things unnecessarily.
-
-The objective is to create desktops that are modest in their construction but
-considered in their design.
-
 ## 2.b - Technology stack
 
-The desktop will be built around the Wayland display system, using
-independently developed applications and components wherever practical.
-
-Rather than adopting a single graphical toolkit or framework, the approach is
-to make use of the existing Linux desktop ecosystem. This means combining
-software developed using different technologies, provided that the components
-can work together and contribute to a coherent desktop.
-
-GTK and Qt are particularly important in this respect. Both have
-well-established application ecosystems and are widely used across Linux
-distributions. There is no particular reason to favour one over the other, and
-a desktop should be able to accommodate applications from both without
-compromising its overall appearance.
-
-The same principle applies to other desktop components. Panels, menus,
-launchers, notification services and background utilities need not share an
-implementation language or graphical toolkit. Their suitability is determined
-more by their functionality, integration capabilities, resource requirements
-and visual characteristics than by the technology used to develop them.
-
-Preference will be given to established software that works with standard
-Wayland protocols and existing desktop conventions. This avoids unnecessary
-development and makes it possible to draw upon a broad range of readily
-available components.
-
-The resulting technology stack is deliberately heterogeneous. Its coherence
-should come from the way the components are selected, configured and
-integrated, rather than from requiring them to share a common implementation.
-
-## 2.c - Distribution
+### Operating System
 
 For the practical examples in this book, Arch Linux will be used as the
 underlying distribution.
@@ -210,7 +182,41 @@ which the desktop will be built.
 The intention is to keep that substrate as small as reasonably possible, adding
 only what is needed as the desktop takes shape.
 
-## 2.d - Compositor
+### Wayland
+
+The desktop will be built around the Wayland display system, using
+independently developed applications and components wherever practical.
+
+### Established software
+
+The emphasis will be on using established, readily available software rather
+than reinventing things unnecessarily. This is not an absolute rule, and some
+non-mainstream components will be used.
+
+Preference will be given to software that works with standard Wayland protocols
+and existing desktop conventions. This avoids unnecessary development and makes
+it possible to draw upon a broad range of readily available components.
+
+### Graphical Toolkits
+
+Rather than adopting a single graphical toolkit or framework, the approach is
+to make use of the existing Linux desktop ecosystem. This means combining
+software developed using different technologies, provided that the components
+can work together and contribute to a coherent desktop.
+
+GTK and Qt are particularly important in this respect. Both have
+well-established application ecosystems and are widely used across Linux
+distributions. There is no particular reason to favour one over the other, and
+a desktop should be able to accommodate applications from both without
+compromising its overall appearance.
+
+The same principle applies to other desktop components. Panels, menus,
+launchers, notification services and background utilities need not share an
+implementation language or graphical toolkit. Their suitability is determined
+more by their functionality, integration capabilities, resource requirements
+and visual characteristics than by the technology used to develop them.
+
+### Compositor
 
 The compositor is a central component of a Wayland desktop. It manages the
 presentation of surfaces, window positioning, focus and user interaction.
@@ -226,27 +232,39 @@ focused on window management and does not attempt to provide a complete desktop
 environment. This makes it particularly useful for exploring desktop
 construction.
 
-## 2.e - Desktop capabilities and components
+### Theming
 
-### Display management
+#### Qt
 
-<!-- Outputs, resolution, scaling -->
+Qt applications introduce additional considerations when building a cohesive
+Linux desktop: unlike GTK, Qt does not rely on a single desktop-wide theming
+mechanism. The appearance of a Qt application depends on the Qt version, the UI
+technology it uses, and the platform integration and style plugins available on
+the system.
 
-### Panel
+Two useful tools for configuring the appearance of Qt 6 applications are qt6ct
+and Kvantum. They serve related but distinct purposes.
 
-### Backgrounds
+#### Gtk
 
-### Decorations
+#### Universal Packaging
 
-### Application management
+Snaps and Flatpaks have bundled Dependencies like libraries and runtimes so
+they run the same way on any Linux distribution.
 
-<!-- Launching, identification, tracking -->
+### Desktop components
 
-### Menus
+#### Panel
 
-### Launchers
+#### Backgrounds
 
-### Notifications
+#### Menus
+
+#### Launchers
+
+#### Notifications
+
+### Applications
 
 # PART 3 - THE DESKTOP TAKES SHAPE
 
@@ -651,7 +669,10 @@ This work on this desktop has not started yet, but early thoughts include:
 - Crystal dock
 - Rofi applets
 
-# PART 4 - THE ENGINEERING
+# EPILOGUE
+
+## Engineering
 
 In this section, functionality and capability are explored at a deeper level.
 
+## Next steps
