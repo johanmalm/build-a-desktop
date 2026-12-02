@@ -197,6 +197,15 @@ Preference will be given to software that works with standard Wayland protocols
 and existing desktop conventions. This avoids unnecessary development and makes
 it possible to draw upon a broad range of readily available components.
 
+On the whole, it is preferred to use recent toolkits so Qt6 and Gtk4 ise chosen
+above any earlier versions. Again, this is not a hard rule - for example,
+"Desktop One" in section 3 uses `xfce4-panel` which uses Gtk3. The reason for
+said preference is that with almost all serious development, it takes a long to
+establish useful things to many people, and doing that on legacy dependencies
+in deep maintenance mode in the context of a fast moving eco-system just does
+not feel right. There are trade-offs with this decision though like the fact
+that Gtk3 is more easier to theme compared with Gtk4.
+
 ### Graphical Toolkits
 
 Rather than adopting a single graphical toolkit or framework, the approach is
@@ -236,14 +245,55 @@ construction.
 
 #### Qt
 
-Qt applications introduce additional considerations when building a cohesive
-Linux desktop: unlike GTK, Qt does not rely on a single desktop-wide theming
-mechanism. The appearance of a Qt application depends on the Qt version, the UI
-technology it uses, and the platform integration and style plugins available on
-the system.
+The appearance of a Qt application depends on the Qt version, the UI technology
+it uses, and the platform integration and style plugins available on the
+system. Qt does not support on a single desktop-wide theming mechanism, but
+expects the environment variable `QT_QPA_PLATFORMTHEME` to be set to tells Qt
+applications which platform theme plugin to load at startup. There are fundamentally two options:
 
-Two useful tools for configuring the appearance of Qt 6 applications are qt6ct
-and Kvantum. They serve related but distinct purposes.
+1. `kde`: To use KDE Plasma's native integration (`plasma-integration`) so Qt
+   apps pull colours, fonts, icons, and native dialogs directly from Plasma's
+   own desktop settings.
+2. `qt6ct`: To use custom theme configuration via the `qt6ct` tool which stores
+   appearance settings in its own config file (`~/.config/qt6ct/qt6ct.conf`),
+   independent of any desktop environment.
+
+In this book, `qt6ct` will be used. It provides a Qt Platform Abstraction (QPA)
+theme plugin and is widely used be standalone window managers and compositors,
+as well as Gtk-based desktops.
+
+In `qt6ct` a style has to be chosen. There are some builtin ones, but for this
+book there are against two credible options: kvantum and KDE's breeze. The
+latter pulls in lot of KDE dependencies, so `kvantum` will be chosen for the
+desktops in section 3.
+
+Kvantum is a theming engine for Qt Widgets. It provides a style plugin that can
+render widgets using themes defined through SVG artwork and configuration
+files. Unlike qt6ct, Kvantum is not primarily a general configuration utility.
+Its purpose is to provide the actual visual rendering of QWidgets: buttons,
+menus, scrollbars, checkboxes, tabs and other interface elements.
+
+Kvantum includes a theme manager for selecting and configuring themes. It
+offers considerably more control over the visual appearance of Qt Widgets than
+simply selecting a conventional built-in Qt style or breeze.
+
+#### Qt Widgets vs Qt Quick
+
+There is another distinction worth explaining in the context of desktop
+crafting: not all Qt6 applications use the same widget and styling system.
+
+Qt6 provides two principal approaches to building graphical desktop interfaces:
+
+1. Qt Widgets (QWidgets): The traditional, imperative widget toolkit, where
+   applications are built from conventional controls such as QPushButton,
+   QLineEdit, QComboBox and QMenu.
+2. Qt Quick (QML): A more modern, declarative UI technology where interfaces
+   are described using QML and constructed from Qt Quick components such as
+   Button, TextField, Slider and Menu.
+
+They have different rendering and styling mechanisms.
+
+The style of Qt Quick Controls will not be covered in this book.
 
 #### Gtk
 
