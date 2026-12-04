@@ -191,20 +191,26 @@ independently developed applications and components wherever practical.
 
 The emphasis will be on using established, readily available software rather
 than reinventing things unnecessarily. This is not an absolute rule, and some
-non-mainstream components will be used.
+less conventional components will be used where they offer particular
+advantages.
 
-Preference will be given to software that works with standard Wayland protocols
-and existing desktop conventions. This avoids unnecessary development and makes
-it possible to draw upon a broad range of readily available components.
+Preference will be given to software that supports standard Wayland protocols
+and existing desktop conventions. This reduces the need for bespoke integration
+and makes it possible to draw upon a broad range of independently developed
+components.
 
-On the whole, it is preferred to use recent toolkits so Qt6 and Gtk4 ise chosen
-above any earlier versions. Again, this is not a hard rule - for example,
-"Desktop One" in section 3 uses `xfce4-panel` which uses Gtk3. The reason for
-said preference is that with almost all serious development, it takes a long to
-establish useful things to many people, and doing that on legacy dependencies
-in deep maintenance mode in the context of a fast moving eco-system just does
-not feel right. There are trade-offs with this decision though like the fact
-that Gtk3 is more easier to theme compared with Gtk4.
+There will also be a general preference for contemporary graphical toolkits.
+Qt6 and GTK4 will therefore be preferred over earlier versions where there is a
+reasonable choice. This reflects a desire to build on technologies that are
+actively developed and likely to remain relevant, rather than introduce
+dependencies that are increasingly in maintenance mode.
+
+There are practical trade-offs, however. GTK3, for example, can be easier to
+theme than GTK4, and some established applications and desktop components
+continue to use it. Indeed, Desktop One in Part 3 uses `xfce4-panel`, which is
+based on GTK3. The objective is not to impose an arbitrary version requirement,
+but to favour contemporary technologies without disregarding useful and
+well-established software.
 
 ### Graphical Toolkits
 
