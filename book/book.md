@@ -42,6 +42,11 @@ Building a desktop is therefore both a design activity and an engineering
 exercise. It involves questions of aesthetics, usability and personal taste,
 alongside questions of architecture, integration and technical implementation.
 
+[https://en.wikipedia.org/wiki/Desktop_metaphor](https://en.wikipedia.org/wiki/Desktop_metaphor)
+[https://en.wikipedia.org/wiki/Desktop_environment](https://en.wikipedia.org/wiki/Desktop_environment)
+[https://en.wikipedia.org/wiki/Wayland_(protocol)](https://en.wikipedia.org/wiki/Wayland_(protocol))
+[https://wiki.archlinux.org/title/Desktop_environment](https://wiki.archlinux.org/title/Desktop_environment)
+
 ## 1.b - Desktop-crafting as an artform
 
 A desktop is something that is crafted. It is designed and assembled, its
@@ -51,11 +56,20 @@ Desktop design is also an art. There are questions of taste, proportion,
 rhythm, consistency and character that cannot be resolved through functional
 requirements alone.
 
-There is no single correct desktop, but possibly better and worse ways of
-realising particular design intentions.
+A number of communities have grown around this artform, where enthusiasts share
+screenshots of their desktops as a means of creative expression, inspiration
+and exchange. Communities such as [BunsenLabs] and the various
+desktop-customisation communities on [Reddit] provide spaces where people
+showcase their work, discover new ideas and draw inspiration from one another.
 
-The craft may even be likened to poetry in the sense that it is a dissenting
-artform, particularly when seeking beauty in non-mainstream setups.
+See also:
+- [ArchCraft]
+- [Omarchy]
+
+[BunsenLabs]: https://forums.bunsenlabs.org/viewforum.php?id=8
+[Reddit]: https://www.reddit.com/r/hyprland/
+[ArchCraft]: https://www.youtube.com/playlist?list=PLHd3Mu2hX7-s
+[Omarchy]: https://omarchy.org/
 
 ## 1.c - The difference between customisation and design
 
@@ -105,12 +119,6 @@ This does not mean that minimalism is an objective. Sometimes there is beauty
 in simplicity, and othertimes a more elaborate solution is appropriate. What
 matters is that the choices are deliberate and that the resulting desktop has a
 recognisable character.
-
-There is also an important distinction between the expression of taste and the
-imposition of taste. A desktop can be an expression of personal preference,
-while the software components that support it need not impose their authors'
-preferences on everyone else. When down-selecting components, this perspective
-may encourage freedom of customisation as a criteria.
 
 To conclude, coherence is not achieved by making everything identical. It comes
 from establishing appropriate relationships between the parts, and ensuring
@@ -236,16 +244,15 @@ and visual characteristics than by the technology used to develop them.
 The compositor is a central component of a Wayland desktop. It manages the
 presentation of surfaces, window positioning, focus and user interaction.
 
+In this book, labwc is used as the foundation. Its stacking window-management
+model will be familiar to users of traditional desktop environments, with
+overlapping windows that can be moved, resized and arranged freely.
+
 Some compositors are developed as part of comprehensive desktop environments.
 GNOME and KDE, for example, provide largely integrated desktop experiences with
 their own conventions, applications and supporting infrastructure.
 
-In this book, labwc is used as the foundation.
-
-Labwc is a stacking Wayland compositor inspired by Openbox. It is deliberately
-focused on window management and does not attempt to provide a complete desktop
-environment. This makes it particularly useful for exploring desktop
-construction.
+https://wiki.archlinux.org/title/Wayland#Compositors
 
 ### Theming
 
@@ -253,20 +260,25 @@ construction.
 
 The appearance of a Qt application depends on the Qt version, the UI technology
 it uses, and the platform integration and style plugins available on the
-system. Qt does not support on a single desktop-wide theming mechanism, but
-expects the environment variable `QT_QPA_PLATFORMTHEME` to be set to tells Qt
-applications which platform theme plugin to load at startup. There are fundamentally two options:
+system.
 
-1. `kde`: To use KDE Plasma's native integration (`plasma-integration`) so Qt
-   apps pull colours, fonts, icons, and native dialogs directly from Plasma's
-   own desktop settings.
-2. `qt6ct`: To use custom theme configuration via the `qt6ct` tool which stores
-   appearance settings in its own config file (`~/.config/qt6ct/qt6ct.conf`),
-   independent of any desktop environment.
+Qt does not provide a single desktop-wide configuration mechanism for all
+aspects of application appearance. Instead, platform theme integration is used
+to obtain desktop settings such as fonts, icons and other platform-specific
+preferences.
 
-In this book, `qt6ct` will be used. It provides a Qt Platform Abstraction (QPA)
-theme plugin and is widely used be standalone window managers and compositors,
-as well as Gtk-based desktops.
+The environment variable `QT_QPA_PLATFORMTHEME` can be used to select the
+platform theme plugin. Two relevant options are:
+
+1. `kde`: Uses KDE Plasma's native integration (`plasma-integration`), allowing
+   Qt applications to obtain settings from Plasma desktop.
+2. `qt6ct`: Uses an independent configuration utility that stores appearance
+   settings in `~/.config/qt6ct/qt6ct.conf`, without requiring a complete
+   desktop environment.
+
+In this book, `qt6ct` will be used. It is particularly useful in standalone
+window-manager and compositor environments, where there is no larger desktop
+environment providing Qt integration.
 
 In `qt6ct` a style has to be chosen. There are some builtin ones, but for this
 book there are against two credible options: kvantum and KDE's breeze. The
@@ -283,8 +295,6 @@ Kvantum includes a theme manager for selecting and configuring themes. It
 offers considerably more control over the visual appearance of Qt Widgets than
 simply selecting a conventional built-in Qt style or breeze.
 
-#### Qt Widgets vs Qt Quick
-
 There is another distinction worth explaining in the context of desktop
 crafting: not all Qt6 applications use the same widget and styling system.
 
@@ -297,7 +307,12 @@ Qt6 provides two principal approaches to building graphical desktop interfaces:
    are described using QML and constructed from Qt Quick components such as
    Button, TextField, Slider and Menu.
 
-They have different rendering and styling mechanisms.
+They have different rendering and styling mechanisms. Kvantum, for example,
+styles Qt Widgets applications but does not provide a corresponding style for
+Qt Quick Controls.
+
+Consequently, configuring a Qt Widgets style does not guarantee that all Qt
+applications will share the same appearance.
 
 The style of Qt Quick Controls will not be covered in this book.
 
@@ -305,8 +320,18 @@ The style of Qt Quick Controls will not be covered in this book.
 
 #### Universal Packaging
 
-Snaps and Flatpaks have bundled Dependencies like libraries and runtimes so
-they run the same way on any Linux distribution.
+Linux applications can also be distributed using universal packaging formats
+such as Flatpak and Snap.
+
+These formats bundle an application's dependencies, or provide access to
+defined runtimes, reducing reliance on libraries installed by the underlying
+distribution. This can make applications easier to distribute across different
+Linux distributions.
+
+However, universal packaging introduces some additional considerations when
+building a desktop. Applications may have different access to host resources,
+and their integration with desktop themes, icons, fonts and other services can
+vary.
 
 ### Desktop components
 
@@ -321,6 +346,12 @@ they run the same way on any Linux distribution.
 #### Notifications
 
 ### Applications
+
+Historically, Desktop Environments typically provided their own window manager
+and suite of programs which might include an editor and a file manager. KDE and
+GNOME even provide their own browsers: Konqueror and Epiphany.
+
+
 
 # PART 3 - THE DESKTOP TAKES SHAPE
 
