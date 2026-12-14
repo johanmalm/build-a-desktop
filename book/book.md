@@ -269,11 +269,87 @@ In this book, labwc is used as the foundation. Its stacking window-management
 model will be familiar to users of traditional desktop environments, with
 overlapping windows that can be moved, resized and arranged freely.
 
-Some compositors are developed as part of comprehensive desktop environments.
-GNOME and KDE, for example, provide largely integrated desktop experiences with
-their own conventions, applications and supporting infrastructure.
+Much of this book describes selection, construction and integration of desktop
+components regardless of compositor, so the choice of labwc is not particularly
+central to the final output. For anyone wishing to explore other avenues at
+this point, it may be useful to consider the Arch Linux pkgstats based analysis
+below. It is of course entirely plausible that the pkgstats data is not
+representative of the wider landscape, but there is not a whole lot else to go
+on.
 
-https://wiki.archlinux.org/title/Wayland#Compositors
+There was a time in the early 2010s when Openbox Xfwm4 were dominant amongst
+XOrg.Server window managers. In saying this, mutter and kwin have been
+discounted as compositors developed as part of comprehensive desktop
+environments (GNOME and KDE in this case), to the extent where the level of
+integration with their own conventions, applications and supporting
+infrastructure is too high to enable the type of setup explored in this book.
+
+![img/2-b-001.png](img/2-b-001.png)\
+*Figure 2-b-001: Comparison of window managers.*
+
+![img/2-b-002.png](img/2-b-002.png)\
+*Figure 2-b-002: Comparison of openbox and xfwm4 with mutter and kwin.*
+
+Considering the list of [Arch Linux Stacking Compositors] in the official
+repositories, the choice is fundamentally labwc, wayfire and cosmic-comp.
+
+```sh
+$ pkgstats show labwc wayfire cosmic-comp
+cosmic-comp    2.96
+labwc          2.71
+wayfire        0.61
+```
+
+![img/2-b-003.png](img/2-b-003.png)\
+*Figure 2-b-003: Comparison of labwc, wayfire and cosmic-comp.*
+
+The pkgstats.archlinux.de site has a page comparing [Window Managers] indicating
+that labwc is one of the most popular ones.
+
+[Window Managers]: https://pkgstats.archlinux.de/fun/Window%20Managers/current
+
+```sh
+$ pkgstats show hyprland sway i3-wm weston niri openbox cage xorg-twm labwc awesome fluxbox bspwm qtile icewm xmonad
+hyprland       20.81
+sway           11.83
+i3-wm          9.59
+weston         8.61
+niri           8.19
+openbox        6.61
+cage           6.43
+xorg-twm       4.71
+labwc          2.71
+awesome        2.62
+fluxbox        1.46
+bspwm          1.32
+qtile          0.96
+icewm          0.91
+xmonad         0.85
+```
+
+If tiling or dynamic compositors are preferred there are some options showing
+very high popularity ratings.
+
+```sh
+$ pkgstats show hyprland sway niri umbriel qtile mangowm river-classic
+hyprland       20.81
+sway           11.83
+niri           8.19
+qtile          0.96
+mangowm        0.58
+river-classic  0.50
+umbriel        0.14
+```
+
+![img/2-b-005.png](img/2-b-005.png)\
+*Figure 2-b-005: Comparison of hyprland, sway, niri, umbriel, qtile, mangowm, river-classic*
+
+References:
+
+- [https://pkgstats.archlinux.de/compare/packages/labwc,cosmic-comp,wayfire](https://pkgstats.archlinux.de/compare/packages/labwc,cosmic-comp,wayfire)
+- [https://pkgstats.archlinux.de/compare/packages/hyprland,sway,niri,umbriel,qtile,mangowm,river-classic](https://pkgstats.archlinux.de/compare/packages/hyprland,sway,niri,umbriel,qtile,mangowm,river-classic)
+
+[Arch Linux Stacking Compositors]: https://wiki.archlinux.org/title/Wayland#Compositors
 
 ### Theming
 
