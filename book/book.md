@@ -372,6 +372,9 @@ platform theme plugin. Two relevant options are:
 2. `qt6ct`: Uses an independent configuration utility that stores appearance
    settings in `~/.config/qt6ct/qt6ct.conf`, without requiring a complete
    desktop environment.
+3. `gtk3`: Typically part of `qt6-base` package. Provides basic Gtk3 file
+   dialogs, icons theme and color matching. Visually it falls back to Qt's
+   generic Fusion widget style.
 
 In this book, `qt6ct` will be used. It is particularly useful in standalone
 window-manager and compositor environments, where there is no larger desktop
