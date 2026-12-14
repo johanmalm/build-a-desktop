@@ -56,15 +56,12 @@ Desktop design is also an art. There are questions of taste, proportion,
 rhythm, consistency and character that cannot be resolved through functional
 requirements alone.
 
-A number of communities have grown around this artform, where enthusiasts share
-screenshots of their desktops as a means of creative expression, inspiration
-and exchange. Communities such as [BunsenLabs] and the various
-desktop-customisation communities on [Reddit] provide spaces where people
+A number of sub-cultures have grown around this artform, where enthusiasts
+share screenshots of their desktops as a means of creative expression,
+inspiration and exchange. Communities such as [BunsenLabs], [Omarchy] and the
+various desktop-customisation threads on [Reddit] provide spaces where people
 showcase their work, discover new ideas and draw inspiration from one another.
-
-See also:
-- [ArchCraft]
-- [Omarchy]
+See also [ArchCraft].
 
 [BunsenLabs]: https://forums.bunsenlabs.org/viewforum.php?id=8
 [Reddit]: https://www.reddit.com/r/hyprland/
@@ -190,10 +187,34 @@ which the desktop will be built.
 The intention is to keep that substrate as small as reasonably possible, adding
 only what is needed as the desktop takes shape.
 
-### Wayland
+### Wayland and freedesktop.org
 
 The desktop will be built around the Wayland display system, using
 independently developed applications and components wherever practical.
+
+See [freedesktop.org] for information on many of the projects which underpin
+the Wayland eco-system and therefore the desktop that will be built in this
+book.  Examples include Cairo, Mesa, Pixman, libinput, wlroots and Wayland
+itself.
+
+It is also worth noting at this point that [freedesktop.org] promote many
+specifications and standards to help Desktop Enironmentss co-exist, for example
+the Base Directory Specification, Desktop Entry specification and
+`xdg-desktop-portal`.
+
+Much of this will not be specifically called out in this book as it is
+typically integrated at a lower level, but there are times when the role of
+system integrator of desktop components comes into direct contact with XDG
+related choices. The setting of environment variable `XDG_CURRENT_DESKTOP`
+enables for example: (i) `xdg-desktop-portal` to function; (ii) tools like
+`xdg-open` to operate correctly; (iii) and the correct name-space for
+mimeapps.list so that clients like `pcmanfm-qt` can associate the right apps
+with files.
+
+When building desktops in Part 3, `XDG_CURRENT_DESKTOP=labwc;wlroots` will be
+used. More on that later.
+
+[freedesktop.org]: https://www.freedesktop.org/
 
 ### Established software
 
