@@ -14,20 +14,22 @@
     - [Wayland](#Wayland)
     - [Pedigree](#Pedigree)
     - [Toolkits](#Toolkits)
-    - [Compositor](#Compositor)
-      - [Choice](#Choice)
-      - [Analysis](#Analysis)
-    - [Theming](#Theming)
-      - [Qt](#Qt)
-      - [Gtk](#Gtk)
-      - [Universal Packaging](#Universal-Packaging)
-    - [Desktop components](#Desktop-components)
-      - [Panel](#Panel)
-      - [Backgrounds](#Backgrounds)
-      - [Menus](#Menus)
-      - [Launchers](#Launchers)
-      - [Notifications](#Notifications)
-    - [Applications](#Applications)
+  - [2.c - Compositor](#2c---Compositor)
+    - [Choice](#Choice)
+    - [Analysis](#Analysis)
+  - [2.d - Theming](#2d---Theming)
+    - [Qt](#Qt)
+    - [Universal Packaging](#Universal-Packaging)
+  - [2.e - Desktop components](#2e---Desktop-components)
+    - [Configuration](#Configuration)
+    - [Panel](#Panel)
+    - [Backgrounds](#Backgrounds)
+    - [Menus](#Menus)
+    - [Launchers](#Launchers)
+    - [Notifications](#Notifications)
+  - [2.f - Applications](#2f---Applications)
+    - [Context](#Context)
+    - [Choice](#Choice)
 - [PART 3 - THE DESKTOP TAKES SHAPE](#PART-3---THE-DESKTOP-TAKES-SHAPE)
   - [3.a - Substrate](#3a---Substrate)
   - [3.b - Base dependencies](#3b---Base-dependencies)
@@ -310,9 +312,9 @@ implementation language or graphical toolkit. Their suitability is determined
 more by their functionality, integration capabilities, resource requirements
 and visual characteristics than by the technology used to develop them.
 
-### Compositor
+## 2.c - Compositor
 
-#### Choice
+### Choice
 
 The compositor is a central component of a Wayland desktop. It manages the
 presentation of surfaces, window positioning, focus and user interaction.
@@ -332,7 +334,7 @@ desktop components rather than the compositor itself. Consequently, although
 labwc provides the foundation for the examples, many of the ideas and
 techniques explored here are applicable to other compositors too.
 
-#### Analysis
+### Analysis
 
 Data from the Arch Linux pkgstats service has been used in this analysis of
 compositors. It is a useful source of comparative data, but please note that
@@ -421,9 +423,9 @@ References:
 
 [Arch Linux Stacking Compositors]: https://wiki.archlinux.org/title/Wayland#Compositors
 
-### Theming
+## 2.d - Theming
 
-#### Qt
+### Qt
 
 The appearance of a Qt application depends on the Qt version, the UI technology
 it uses, and the platform integration and style plugins available on the
@@ -486,9 +488,7 @@ applications will share the same appearance.
 
 The style of Qt Quick Controls will not be covered in this book.
 
-#### Gtk
-
-#### Universal Packaging
+### Universal Packaging
 
 Linux applications can also be distributed using universal packaging formats
 such as Flatpak and Snap.
@@ -503,25 +503,57 @@ building a desktop. Applications may have different access to host resources,
 and their integration with desktop themes, icons, fonts and other services can
 vary.
 
-### Desktop components
+## 2.e - Desktop components
 
-#### Panel
+### Configuration
 
-#### Backgrounds
+Prefer text configuration files so that they can be controlled by git.
 
-#### Menus
+### Panel
 
-#### Launchers
+### Backgrounds
 
-#### Notifications
+### Menus
 
-### Applications
+### Launchers
+
+### Notifications
+
+## 2.f - Applications
+
+### Context
 
 Historically, Desktop Environments typically provided their own window manager
-and suite of programs which might include an editor and a file manager. KDE and
-GNOME even provide their own browsers: Konqueror and Epiphany.
+and suite of programs including for example an editor, a terminal and a file
+manager.  For many prominent DEs this is still true today. KDE and GNOME even
+provide their own browsers - Konqueror and Epiphany respectively.
 
+Interestingly, it seems like the landscape is changing in that:
 
+1. Increasingly people use their browsers for proportionately more things.
+2. Many popular applications are no longer tied to particular DEs. Consider for
+   instance Firefox, VS Code, Alacritty and Foot.
+
+### Choice
+
+Small Qt applications will be preferred in this book for two reasons: (i) the
+author prefers programming in Qt over Gtk; (ii) big Qt applications are more
+likely depend on big chunks of KDE - which in itself is not a problem, but in
+this book modularity and simplicity is favoured.
+
+This is not a hard rule, where a particular application just makes sense, like
+`firefox` or `chromium` for a browser, then those will clearly be used.
+
+Anyway, the selection of these applications is not a big deal for this book, so
+will not be analysed or justified any further. See choice below:
+
+| Type         | Application                   |
+|:-------------|:------------------------------|
+| File Manager | pcmanfm-qt                    |
+| Text Editor  | featherpad                    |
+| Image Viewer | lximage-qt                    |
+| Web Browser  | firefox                       |
+| Terminal     | foot                          |
 
 # PART 3 - THE DESKTOP TAKES SHAPE
 
