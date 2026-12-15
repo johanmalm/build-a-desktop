@@ -453,19 +453,128 @@ vary.
 
 ## 2.e - Desktop components
 
+### Introduction
+
+Having established the underlying technology stack, compositor and theming
+approach, it is now necessary to consider the components that turn a
+functioning compositor into a usable desktop.
+
+Unlike a conventional Desktop Environment, where many of these facilities are
+provided as part of an integrated suite, the approach here is to select them
+independently. This offers considerable freedom, but also places responsibility
+for integration and consistency on the person building the desktop.
+
+Desktop components are clearly different for typically user-applications. As
+such, common GUI toolkits like Qt and Gtk are not optimised for this use-case
+resulting in issues like popup positioning and transparency not working as
+expected. Another issue with Gtk and Qt in this regard can be that theming and
+aesthetic finesse quickly becomes very complex and cumbersome.
+
+Nonetheless, most widely available desktop components are made with Gtk/Qt and
+will be used in the simple setups in this book, leaving alternatives for more
+advanced ones.
+
+The components considered below are not intended to constitute an exhaustive
+list. They represent the facilities that are most relevant to the desktops
+developed in Part 3.
+
 ### Configuration
 
-Prefer text configuration files so that they can be controlled by git.
+Configuration is an important part of desktop construction. It determines not
+only how individual components behave, but also how the desktop can be
+maintained, reproduced and evolved.
+
+Where practical, preference will be given to components that support plain-text
+configuration files. These have several advantages, (i) they can be
+version-controlled using tools such as Git; (ii) they are straightforward to
+back up and reproduce on another machine; and (iii) they make it easier to
+understand precisely how a desktop has been assembled.
+
+Graphical configuration utilities are not necessarily undesirable. Indeed, they
+can be useful for discovering available options and making changes
+interactively. However, the resulting configuration should ideally remain
+accessible and understandable outside the GUI.
+
+Configuration should also be kept relatively close to the component it
+controls. Although it is possible to introduce a common configuration layer,
+environment variables and supporting scripts to coordinate settings, this adds
+another level of abstraction. For the purposes of this book, direct
+configuration will generally be preferred. It is worth nothing that there is a
+trade-off with this decision, namely that simple changes in look and feel need
+to repeated in many place. For example, to change the font, border thickness or
+colour across the desktop, many files need to be edited. For the purpose of
+simplicy, this is considered a price worth paying.
 
 ### Panel
 
+The panels needs to contain a taskbar of running applications. Weird, many
+modern bars do not provide this functionality, possitly due to influence by
+tiling paradigms.
+
+An application menu can be helpful, but tint2 does not have one, and there is
+a built-in one in labwc, so it is largely optional.
+
+The purpose of a panel should be considered in the context of the intended
+desktop experience. A simple task list and clock may be sufficient, whereas a
+more elaborate desktop might benefit from additional indicators and controls.
+
+There are several approaches to implementing a panel. Established projects such
+as `xfce4-panel` provide a relatively complete solution, with configurable
+items and plugin support. Other projects, such as `ironbar`, offer a more
+contemporary approach, with greater emphasis on declarative configuration and
+customisation.
+
+It is also possible to construct a panel using a general-purpose graphical
+toolkit or a more specialised framework such as Quickshell.
+
+There is a trade-off between convenience and control. An established panel can
+provide a considerable amount of functionality without requiring much
+implementation effort. A custom panel, on the other hand, offers greater
+freedom to establish its appearance and behaviour, but introduces additional
+development and maintenance responsibilities.
+
+For this book, the preference is to start with an established component and
+only consider something more bespoke where there is a compelling design reason.
+
+The author favours a panel without Gtk/Qt - possibly using cairo and pango
+technology. The appears to not be many of those around. Options may be:
+
+- [minibar](https://codeberg.org/mbitsnbites/minibar)
+
 ### Backgrounds
 
-### Menus
+The desktop background is an important part of the overall visual composition.
+It is often the largest uninterrupted visual surface in the desktop and
+therefore has a disproportionate influence on its character.
+
+A background need not necessarily be an image. A solid colour, gradient or
+relatively restrained pattern can be just as effective.
+
+There are two considerations here: the choice of background and the mechanism
+used to display it.
+
+Under Wayland, background management is generally provided by a separate client
+using the background layer of the layer-shell protocol. This allows the
+background to be managed independently of the compositor.
+
+For the examples in this book, `swaybg` will be used with a few simple wrapper
+scripts. As with other components, the objective is not to select the most
+feature-rich solution, but one that provides the required functionality without
+introducing unnecessary complexity.
 
 ### Launchers
 
-### Notifications
+There are two broadly different approaches with launchers.
+
+The first is a command-oriented launcher, where the user types a command or
+selects one from a list. `wmenu` is an example of a relatively simple
+implementation, providing a keyboard-driven interface with minimal overhead.
+
+The second is an application-oriented launcher, which presents installed
+applications, often with support for searching, icons, categories and
+additional actions. `rofi` is a well-known example, although it is worth noting
+that its Wayland support is provided through the separate `rofi-wayland`
+project or distribution packaging.
 
 ## 2.f - Applications
 
