@@ -187,7 +187,7 @@ which the desktop will be built.
 The intention is to keep that substrate as small as reasonably possible, adding
 only what is needed as the desktop takes shape.
 
-### Wayland and freedesktop.org
+### Wayland
 
 The desktop will be built around the Wayland display system, using
 independently developed applications and components wherever practical.
@@ -216,7 +216,7 @@ used. More on that later.
 
 [freedesktop.org]: https://www.freedesktop.org/
 
-### Established software
+### Pedigree
 
 The emphasis will be on using established, readily available software rather
 than reinventing things unnecessarily. This is not an absolute rule, and some
@@ -241,7 +241,7 @@ based on GTK3. The objective is not to impose an arbitrary version requirement,
 but to favour contemporary technologies without disregarding useful and
 well-established software.
 
-### Graphical Toolkits
+### Toolkits
 
 Rather than adopting a single graphical toolkit or framework, the approach is
 to make use of the existing Linux desktop ecosystem. This means combining
@@ -262,6 +262,8 @@ and visual characteristics than by the technology used to develop them.
 
 ### Compositor
 
+#### Choice
+
 The compositor is a central component of a Wayland desktop. It manages the
 presentation of surfaces, window positioning, focus and user interaction.
 
@@ -269,20 +271,29 @@ In this book, labwc is used as the foundation. Its stacking window-management
 model will be familiar to users of traditional desktop environments, with
 overlapping windows that can be moved, resized and arranged freely.
 
-Much of this book describes selection, construction and integration of desktop
-components regardless of compositor, so the choice of labwc is not particularly
-central to the final output. For anyone wishing to explore other avenues at
-this point, it may be useful to consider the Arch Linux pkgstats based analysis
-below. It is of course entirely plausible that the pkgstats data is not
-representative of the wider landscape, but there is not a whole lot else to go
-on.
+The choice of labwc is deliberate. It provides a conventional stacking
+window-management model, is relatively lightweight, and avoids imposing a
+comprehensive desktop environment or extensive application ecosystem. This
+leaves considerable freedom to select and integrate the components that make up
+the desktop.
 
-There was a time in the early 2010s when Openbox Xfwm4 were dominant amongst
-XOrg.Server window managers. In saying this, mutter and kwin have been
-discounted as compositors developed as part of comprehensive desktop
-environments (GNOME and KDE in this case), to the extent where the level of
-integration with their own conventions, applications and supporting
-infrastructure is too high to enable the type of setup explored in this book.
+Much of this book concerns the selection, construction and integration of
+desktop components rather than the compositor itself. Consequently, although
+labwc provides the foundation for the examples, many of the ideas and
+techniques explored here are applicable to other compositors too.
+
+#### Analysis
+
+Data from the Arch Linux pkgstats service has been used in this analysis of
+compositors. It is a useful source of comparative data, but please note that
+its figures represent reported package installations amongst participating Arch
+Linux users, rather than actual usage or market share.  They should therefore
+be treated as indicative rather than definitive.
+
+The data in this section is from December 2026 unless otherwise stated.
+
+During the early 2010s, Openbox and Xfwm4 were among the more prominent
+stacking window managers in the X.Org ecosystem.
 
 ![img/2-b-001.png](img/2-b-001.png)\
 *Figure 2-b-001: Comparison of window managers.*
@@ -290,8 +301,14 @@ infrastructure is too high to enable the type of setup explored in this book.
 ![img/2-b-002.png](img/2-b-002.png)\
 *Figure 2-b-002: Comparison of openbox and xfwm4 with mutter and kwin.*
 
-Considering the list of [Arch Linux Stacking Compositors] in the official
-repositories, the choice is fundamentally labwc, wayfire and cosmic-comp.
+Mutter and KWin are not considered here. Although both are capable compositors,
+they are closely associated with GNOME and KDE Plasma respectively, and their
+integration with those desktop environments makes them less natural foundations
+for the type of independently assembled desktop explored in this book.
+
+Considering the list of [Arch Linux Stacking Compositors] available in the
+official repositories, the principal candidates for a stacking compositor setup
+are labwc, Wayfire and cosmic-comp.
 
 ```sh
 $ pkgstats show labwc wayfire cosmic-comp
@@ -303,10 +320,11 @@ wayfire        0.61
 ![img/2-b-003.png](img/2-b-003.png)\
 *Figure 2-b-003: Comparison of labwc, wayfire and cosmic-comp.*
 
-The pkgstats.archlinux.de site has a page comparing [Window Managers] indicating
-that labwc is one of the most popular ones.
+The [Arch Linux pkgsstats Window Manager comparison] provides a broader
+perspective. It indicates that labwc has achieved a reasonable level of
+adoption amongst Wayland and X.Org window managers.
 
-[Window Managers]: https://pkgstats.archlinux.de/fun/Window%20Managers/current
+[Arch Linux pkgsstats Window Manager comparison]: https://pkgstats.archlinux.de/fun/Window%20Managers/current
 
 ```sh
 $ pkgstats show hyprland sway i3-wm weston niri openbox cage xorg-twm labwc awesome fluxbox bspwm qtile icewm xmonad
@@ -327,8 +345,9 @@ icewm          0.91
 xmonad         0.85
 ```
 
-If tiling or dynamic compositors are preferred there are some options showing
-very high popularity ratings.
+Readers preferring tiling or dynamic window management have several
+well-established alternatives. The following figures provide an indication of
+their relative adoption within the Arch Linux community.
 
 ```sh
 $ pkgstats show hyprland sway niri umbriel qtile mangowm river-classic
@@ -348,6 +367,7 @@ References:
 
 - [https://pkgstats.archlinux.de/compare/packages/labwc,cosmic-comp,wayfire](https://pkgstats.archlinux.de/compare/packages/labwc,cosmic-comp,wayfire)
 - [https://pkgstats.archlinux.de/compare/packages/hyprland,sway,niri,umbriel,qtile,mangowm,river-classic](https://pkgstats.archlinux.de/compare/packages/hyprland,sway,niri,umbriel,qtile,mangowm,river-classic)
+- [https://pkgstats.archlinux.de/compare/packages/i3-wm,bspwm,awesome,xmonad](https://pkgstats.archlinux.de/compare/packages/i3-wm,bspwm,awesome,xmonad)
 
 [Arch Linux Stacking Compositors]: https://wiki.archlinux.org/title/Wayland#Compositors
 
