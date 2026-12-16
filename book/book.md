@@ -1,18 +1,18 @@
 # PREFACE
 
-As the original author of the Wayland compositor `labwc`, I have occasionally
+As the original author of the Wayland compositor labwc, I have occasionally
 encountered questions along the lines of: "Is there a guide to setting up the
 desktop?"
 
 It is an understandable question. I have experienced it myself: firing up a
-mainstream Linux distribution, installing `labwc`, holding my breath, only to
-be greeted by a black screen and an austere-looking context menu. Most widely
+mainstream Linux distribution, installing labwc, holding my breath, only to be
+greeted by a black screen and an austere-looking context menu. Most widely
 distributed compositors, by comparison, come with at least some modest desktop
 provisions, such as a bar or panel, and perhaps a default wallpaper.
 
 But I think there is a distinction between setting up a compositor and building
 a desktop. The latter involves considerably more than configuring the
-compositor or adding a few components to an `autostart` file. It is about
+compositor or adding a few components to an autostart file. It is about
 selecting, integrating and refining a collection of independent components to
 create a coherent working environment.
 
@@ -42,26 +42,27 @@ Building a desktop is therefore both a design activity and an engineering
 exercise. It involves questions of aesthetics, usability and personal taste,
 alongside questions of architecture, integration and technical implementation.
 
-[https://en.wikipedia.org/wiki/Desktop_metaphor](https://en.wikipedia.org/wiki/Desktop_metaphor)
-[https://en.wikipedia.org/wiki/Desktop_environment](https://en.wikipedia.org/wiki/Desktop_environment)
-[https://en.wikipedia.org/wiki/Wayland_(protocol)](https://en.wikipedia.org/wiki/Wayland_(protocol))
-[https://wiki.archlinux.org/title/Desktop_environment](https://wiki.archlinux.org/title/Desktop_environment)
+References:
+
+- [https://en.wikipedia.org/wiki/Desktop_metaphor](https://en.wikipedia.org/wiki/Desktop_metaphor)
+- [https://en.wikipedia.org/wiki/Desktop_environment](https://en.wikipedia.org/wiki/Desktop_environment)
+- [https://en.wikipedia.org/wiki/Wayland_(protocol)](https://en.wikipedia.org/wiki/Wayland_(protocol))
+- [https://wiki.archlinux.org/title/Desktop_environment](https://wiki.archlinux.org/title/Desktop_environment)
 
 ## 1.b - Desktop-crafting as an artform
 
-A desktop is something that is crafted. It is designed and assembled, its
-behaviour is shaped, its shortcomings are observed and it is refined over time.
-
-Desktop design is also an art. There are questions of taste, proportion,
-rhythm, consistency and character that cannot be resolved through functional
-requirements alone.
+A desktop is something that is crafted. It is designed, assembled, and refined
+over time. Desktop design is also an art. There are questions of taste,
+proportion, rhythm, consistency and character that cannot be resolved through
+functional requirements alone.
 
 A number of sub-cultures have grown around this artform, where enthusiasts
 share screenshots of their desktops as a means of creative expression,
 inspiration and exchange. Communities such as [BunsenLabs], [Omarchy] and the
 various desktop-customisation threads on [Reddit] provide spaces where people
 showcase their work, discover new ideas and draw inspiration from one another.
-See also [ArchCraft].
+Videos also exist as an outlet of the same type of content, for example
+[ArchCraft].
 
 [BunsenLabs]: https://forums.bunsenlabs.org/viewforum.php?id=8
 [Reddit]: https://www.reddit.com/r/hyprland/
@@ -83,15 +84,13 @@ attention? Should it be calm, busy, playful, austere or utilitarian? How should
 it respond to the user's actions?
 
 A desktop has a visual identity. Its components should look as though they
-belong together.
-
-It is therefore useful to establish a visual language relatively early, rather
-than treating appearance as something to address after functionality is
-complete. This might consider: (i) fonts; (ii) colour palette; (iii) spacing
-and alignment rules; (iv) iconography; (v) window decoration; (vi) panel
-dimensions and positioning; (vii) surface shapes, borders and shadows; (viii)
-interaction states, including hover, focus, active and disabled; and (ix)
-animation principles.
+belong together. It is therefore useful to establish a visual language
+relatively early, rather than treating appearance as something to address after
+functionality is complete. This might consider: (i) fonts; (ii) colour palette;
+(iii) spacing and alignment rules; (iv) iconography; (v) window decoration;
+(vi) panel dimensions and positioning; (vii) surface shapes, borders and
+shadows; (viii) interaction states, including hover, focus, active and
+disabled; and (ix) animation principles.
 
 These are not independent styling decisions. They form a set of relationships
 that should be applied consistently. For example, a panel, menu, notification
@@ -125,6 +124,12 @@ that they collectively serve the intended experience.
 
 This section evaluates design options and begins to down-select technology.
 
+Data from the Arch Linux pkgstats service has been used in analyses in this
+section. It is a useful source of comparative data, but please note that its
+figures represent reported package installations amongst participating Arch
+Linux users, rather than actual usage or market share. They should therefore be
+treated as indicative rather than definitive.
+
 ## 2.a - Design intentions and requirements
 
 The objective is to create desktops that are modest in their construction but
@@ -133,12 +138,15 @@ considered in their design.
 ### Openbox and tint2 tradition
 
 The starting point for this book is a particular appreciation of the Linux
-desktop tradition represented by combinations such as Openbox and tint2. There
-is something appealing about these setups: their simplicity, restraint and
-character. They demonstrate that a pleasing and capable desktop need not be
+desktop tradition represented by combinations such as [Openbox] and [tint2].
+There is something appealing about these setups: their simplicity, restraint
+and character. They demonstrate that a pleasing and capable desktop need not be
 part of a large, integrated desktop environment. The intention is to explore
 that tradition, while making use of the possibilities offered by contemporary
 Wayland software.
+
+[Openbox]: https://openbox.org/
+[tint2]: https://gitlab.com/o9000/tint2
 
 ### Simplicity
 
@@ -169,10 +177,9 @@ underlying distribution.
 
 There are several reasons for this choice. Arch provides a relatively minimal
 starting point, allowing the desktop to be assembled without first having to
-remove or work around the assumptions of a preconfigured desktop environment.
-Its rolling-release model also makes recent versions of Wayland software
-readily available, which is useful when working with a rapidly evolving
-ecosystem.
+remove or work around the assumptions of a preconfigured desktop. Its
+rolling-release model also makes recent versions of Wayland software readily
+available, which is useful when working with a rapidly evolving ecosystem.
 
 The package manager and the Arch User Repository provide access to a broad
 range of software. This is particularly helpful when assembling a desktop from
@@ -187,7 +194,7 @@ which the desktop will be built.
 The intention is to keep that substrate as small as reasonably possible, adding
 only what is needed as the desktop takes shape.
 
-### Wayland
+### Display System
 
 The desktop will be built around the Wayland display system, using
 independently developed applications and components wherever practical.
@@ -262,35 +269,10 @@ and visual characteristics than by the technology used to develop them.
 
 ## 2.c - Compositor
 
-### Choice
+### Analysis
 
 The compositor is a central component of a Wayland desktop. It manages the
 presentation of surfaces, window positioning, focus and user interaction.
-
-In this book, labwc is used as the foundation. Its stacking window-management
-model will be familiar to users of traditional desktop environments, with
-overlapping windows that can be moved, resized and arranged freely.
-
-The choice of labwc is deliberate. It provides a conventional stacking
-window-management model, is relatively lightweight, and avoids imposing a
-comprehensive desktop environment or extensive application ecosystem. This
-leaves considerable freedom to select and integrate the components that make up
-the desktop.
-
-Much of this book concerns the selection, construction and integration of
-desktop components rather than the compositor itself. Consequently, although
-labwc provides the foundation for the examples, many of the ideas and
-techniques explored here are applicable to other compositors too.
-
-### Analysis
-
-Data from the Arch Linux pkgstats service has been used in this analysis of
-compositors. It is a useful source of comparative data, but please note that
-its figures represent reported package installations amongst participating Arch
-Linux users, rather than actual usage or market share.  They should therefore
-be treated as indicative rather than definitive.
-
-The data in this section is from December 2026 unless otherwise stated.
 
 During the early 2010s, Openbox and Xfwm4 were among the more prominent
 stacking window managers in the X.Org ecosystem.
@@ -303,12 +285,14 @@ stacking window managers in the X.Org ecosystem.
 
 Mutter and KWin are not considered here. Although both are capable compositors,
 they are closely associated with GNOME and KDE Plasma respectively, and their
-integration with those desktop environments makes them less natural foundations
-for the type of independently assembled desktop explored in this book.
+integration with those desktops makes them less natural foundations for the
+type of independently assembled desktop explored in this book.
 
 Considering the list of [Arch Linux Stacking Compositors] available in the
 official repositories, the principal candidates for a stacking compositor setup
 are labwc, Wayfire and cosmic-comp.
+
+[Arch Linux Stacking Compositors]: https://wiki.archlinux.org/title/Wayland#Compositors
 
 ```sh
 $ pkgstats show labwc wayfire cosmic-comp
@@ -316,6 +300,7 @@ cosmic-comp    2.96
 labwc          2.71
 wayfire        0.61
 ```
+*Note: Data from December 2026.*
 
 ![img/2-b-003.png](img/2-b-003.png)\
 *Figure 2-b-003: Comparison of labwc, wayfire and cosmic-comp.*
@@ -344,6 +329,7 @@ qtile          0.96
 icewm          0.91
 xmonad         0.85
 ```
+*Note: Data from December 2026.*
 
 Readers preferring tiling or dynamic window management have several
 well-established alternatives. The following figures provide an indication of
@@ -359,6 +345,7 @@ mangowm        0.58
 river-classic  0.50
 umbriel        0.14
 ```
+*Note: Data from December 2026.*
 
 ![img/2-b-005.png](img/2-b-005.png)\
 *Figure 2-b-005: Comparison of hyprland, sway, niri, umbriel, qtile, mangowm, river-classic*
@@ -369,7 +356,20 @@ References:
 - [https://pkgstats.archlinux.de/compare/packages/hyprland,sway,niri,umbriel,qtile,mangowm,river-classic](https://pkgstats.archlinux.de/compare/packages/hyprland,sway,niri,umbriel,qtile,mangowm,river-classic)
 - [https://pkgstats.archlinux.de/compare/packages/i3-wm,bspwm,awesome,xmonad](https://pkgstats.archlinux.de/compare/packages/i3-wm,bspwm,awesome,xmonad)
 
-[Arch Linux Stacking Compositors]: https://wiki.archlinux.org/title/Wayland#Compositors
+### Conclusion
+
+Against the intentions set out in section 2.a, labwc will be used as the
+compositor for the desktops built in part 3 given that it is the spiritual
+descendent of [Openbox].
+
+Its stacking window-management model will be familiar to users of traditional
+desktops, with overlapping windows that can be moved, resized and arranged
+freely.
+
+Much of this book concerns the selection, construction and integration of
+desktop components rather than the compositor itself. Consequently, although
+labwc provides the foundation for the examples, many of the ideas and
+techniques explored here are applicable to other compositors too.
 
 ## 2.d - Theming
 
@@ -390,66 +390,21 @@ platform theme plugin. Two relevant options are:
 1. `kde`: Uses KDE Plasma's native integration (`plasma-integration`), allowing
    Qt applications to obtain settings from Plasma desktop.
 2. `qt6ct`: Uses an independent configuration utility that stores appearance
-   settings in `~/.config/qt6ct/qt6ct.conf`, without requiring a complete
-   desktop environment.
-3. `gtk3`: Typically part of `qt6-base` package. Provides basic Gtk3 file
+   settings in `~/.config/qt6ct/qt6ct.conf`, without requiring a big
+   eco-systems.
+3. `gtk3`: Typically part of qt6-base package. Provides basic Gtk3 file
    dialogs, icons theme and color matching. Visually it falls back to Qt's
-   generic Fusion widget style.
+   generic Fusion widget style. Note: If using Qt5, gtk3 can be set as the
+   qt5ct style, but the intent of this book is to forward fix so it is only
+   mentioned here for completeness.
 
-In this book, `qt6ct` will be used. It is particularly useful in standalone
-window-manager and compositor environments, where there is no larger desktop
-environment providing Qt integration.
+In this book, qt6ct will be used. It is particularly useful in standalone
+window-manager and compositor environments.
 
-In `qt6ct` a style has to be chosen. There are some builtin ones, but for this
+In qt6ct a style has to be chosen. There are some builtin ones, but for this
 book there are against two credible options: kvantum and KDE's breeze. The
-latter pulls in lot of KDE dependencies, so `kvantum` will be chosen for the
+latter pulls in lot of KDE dependencies, so kvantum will be chosen for the
 desktops in section 3.
-
-Kvantum is a theming engine for Qt Widgets. It provides a style plugin that can
-render widgets using themes defined through SVG artwork and configuration
-files. Unlike qt6ct, Kvantum is not primarily a general configuration utility.
-Its purpose is to provide the actual visual rendering of QWidgets: buttons,
-menus, scrollbars, checkboxes, tabs and other interface elements.
-
-Kvantum includes a theme manager for selecting and configuring themes. It
-offers considerably more control over the visual appearance of Qt Widgets than
-simply selecting a conventional built-in Qt style or breeze.
-
-There is another distinction worth explaining in the context of desktop
-crafting: not all Qt6 applications use the same widget and styling system.
-
-Qt6 provides two principal approaches to building graphical desktop interfaces:
-
-1. Qt Widgets (QWidgets): The traditional, imperative widget toolkit, where
-   applications are built from conventional controls such as QPushButton,
-   QLineEdit, QComboBox and QMenu.
-2. Qt Quick (QML): A more modern, declarative UI technology where interfaces
-   are described using QML and constructed from Qt Quick components such as
-   Button, TextField, Slider and Menu.
-
-They have different rendering and styling mechanisms. Kvantum, for example,
-styles Qt Widgets applications but does not provide a corresponding style for
-Qt Quick Controls.
-
-Consequently, configuring a Qt Widgets style does not guarantee that all Qt
-applications will share the same appearance.
-
-The style of Qt Quick Controls will not be covered in this book.
-
-### Universal Packaging
-
-Linux applications can also be distributed using universal packaging formats
-such as Flatpak and Snap.
-
-These formats bundle an application's dependencies, or provide access to
-defined runtimes, reducing reliance on libraries installed by the underlying
-distribution. This can make applications easier to distribute across different
-Linux distributions.
-
-However, universal packaging introduces some additional considerations when
-building a desktop. Applications may have different access to host resources,
-and their integration with desktop themes, icons, fonts and other services can
-vary.
 
 ## 2.e - Desktop components
 
@@ -459,16 +414,17 @@ Having established the underlying technology stack, compositor and theming
 approach, it is now necessary to consider the components that turn a
 functioning compositor into a usable desktop.
 
-Unlike a conventional Desktop Environment, where many of these facilities are
-provided as part of an integrated suite, the approach here is to select them
-independently. This offers considerable freedom, but also places responsibility
-for integration and consistency on the person building the desktop.
+Unlike a conventional desktop, where many of these facilities are provided as
+part of an integrated suite, the approach here is to select them independently.
+This offers considerable freedom, but also places responsibility for
+integration and consistency on the person building the desktop.
 
-Desktop components are clearly different for typically user-applications. As
-such, common GUI toolkits like Qt and Gtk are not optimised for this use-case
-resulting in issues like popup positioning and transparency not working as
-expected. Another issue with Gtk and Qt in this regard can be that theming and
-aesthetic finesse quickly becomes very complex and cumbersome.
+Desktop components are clearly different from typically user-applications.
+Common GUI toolkits like Qt and Gtk are not optimised for this use-case which
+can result in issues like popup positioning and transparency not working as
+expected. Also, when using toolkits like Gtk and Qt for desktop components,
+theming and aesthetic finesse quickly becomes limiting (or very complex)
+compared with the full control seen in custom-made clients.
 
 Nonetheless, most widely available desktop components are made with Gtk/Qt and
 will be used in the simple setups in this book, leaving alternatives for more
@@ -507,28 +463,28 @@ simplicy, this is considered a price worth paying.
 
 ### Panel
 
-The panels needs to contain a taskbar of running applications. Weird, many
+The panel needs to contain a taskbar of running applications. Weirdly, many
 modern bars do not provide this functionality, possitly due to influence by
 tiling paradigms.
-
-An application menu can be helpful, but tint2 does not have one, and there is
-a built-in one in labwc, so it is largely optional.
 
 The purpose of a panel should be considered in the context of the intended
 desktop experience. A simple task list and clock may be sufficient, whereas a
 more elaborate desktop might benefit from additional indicators and controls.
 
-There are several approaches to implementing a panel. Established projects such
-as `xfce4-panel` provide a relatively complete solution, with configurable
+There are several approaches to implementing a panel. Established clients such
+as xfce4-panel provide a relatively complete solution, with configurable
 items and plugin support. Other projects, such as `ironbar`, offer a more
 contemporary approach, with greater emphasis on declarative configuration and
 customisation.
 
+[xfce4-panel]: https://docs.xfce.org/xfce/xfce4-panel/start
+[ironbar]: https://github.com/jakestanger/ironbar
+
 It is also possible to construct a panel using a general-purpose graphical
 toolkit or a more specialised framework such as Quickshell.
 
-There is a trade-off between convenience and control. An established panel can
-provide a considerable amount of functionality without requiring much
+There is a trade-off between convenience and control here. An established panel
+can provide a considerable amount of functionality without requiring much
 implementation effort. A custom panel, on the other hand, offers greater
 freedom to establish its appearance and behaviour, but introduces additional
 development and maintenance responsibilities.
@@ -537,7 +493,7 @@ For this book, the preference is to start with an established component and
 only consider something more bespoke where there is a compelling design reason.
 
 The author favours a panel without Gtk/Qt - possibly using cairo and pango
-technology. The appears to not be many of those around. Options may be:
+technology. The appears to not be many of those around. Options may include:
 
 - [minibar](https://codeberg.org/mbitsnbites/minibar)
 
@@ -545,7 +501,7 @@ technology. The appears to not be many of those around. Options may be:
 
 The desktop background is an important part of the overall visual composition.
 It is often the largest uninterrupted visual surface in the desktop and
-therefore has a disproportionate influence on its character.
+therefore has a disproportionate influence on character.
 
 A background need not necessarily be an image. A solid colour, gradient or
 relatively restrained pattern can be just as effective.
@@ -557,49 +513,54 @@ Under Wayland, background management is generally provided by a separate client
 using the background layer of the layer-shell protocol. This allows the
 background to be managed independently of the compositor.
 
-For the examples in this book, `swaybg` will be used with a few simple wrapper
+For the examples in this book, [swaybg] will be used with a few simple wrapper
 scripts. As with other components, the objective is not to select the most
 feature-rich solution, but one that provides the required functionality without
 introducing unnecessary complexity.
+
+[swaybg]: https://github.com/swaywm/swaybg
 
 ### Launchers
 
 There are two broadly different approaches with launchers.
 
 The first is a command-oriented launcher, where the user types a command or
-selects one from a list. `wmenu` is an example of a relatively simple
+selects one from a list. [wmenu] is an example of a relatively simple
 implementation, providing a keyboard-driven interface with minimal overhead.
+
+[wmenu]: https://codeberg.org/adnano/wmenu
 
 The second is an application-oriented launcher, which presents installed
 applications, often with support for searching, icons, categories and
-additional actions. `rofi` is a well-known example, although it is worth noting
-that its Wayland support is provided through the separate `rofi-wayland`
-project or distribution packaging.
+additional actions. [rofi] is a well-known example and a good choice since
+release 2.0.0 where native wayland support was merged (2025).
+
+[rofi]: https://davatorium.github.io/rofi/
 
 ## 2.f - Applications
 
 ### Context
 
-Historically, Desktop Environments typically provided their own window manager
-and suite of programs including for example an editor, a terminal and a file
-manager.  For many prominent DEs this is still true today. KDE and GNOME even
-provide their own browsers - Konqueror and Epiphany respectively.
+Historically, desktops typically provided their own window manager and suite of
+programs including for example an editor, a terminal and a file manager. For
+many prominent ones this is still true today. KDE and GNOME even provide their
+own browsers, Konqueror and Epiphany respectively.
 
-Interestingly, it seems like the landscape is changing in that:
+It seems like the landscape is changing in that:
 
 1. Increasingly people use their browsers for proportionately more things.
-2. Many popular applications are no longer tied to particular DEs. Consider for
-   instance Firefox, VS Code, Alacritty and Foot.
+2. Many popular applications are no longer tied to particular desktops.
+   Consider for instance Firefox, VS Code, Alacritty and Foot.
 
 ### Choice
 
 Small Qt applications will be preferred in this book for two reasons: (i) the
 author prefers programming in Qt over Gtk; (ii) big Qt applications are more
-likely depend on big chunks of KDE - which in itself is not a problem, but in
-this book modularity and simplicity is favoured.
+likely depend on big chunks of KDE which in itself is not a problem, but in
+this book modularity and simplicity are favoured.
 
 This is not a hard rule, where a particular application just makes sense, like
-`firefox` or `chromium` for a browser, then those will clearly be used.
+Firefox or Chromium for a browser, then those will clearly be used.
 
 Anyway, the selection of these applications is not a big deal for this book, so
 will not be analysed or justified any further. See choice below:
@@ -729,7 +690,7 @@ There is no hard or fast rule on applicability, but the usage is approximately:
 - `#909090` Secondary text
 - `#ffffff` Primary text
 
-### Initial steps
+### Menu
 
 Before doing anything else, a way to launch applications is needed. A root menu
 is a convenient starting point: it provides access to installed applications
@@ -989,6 +950,7 @@ will be explored in the next section.
 
 This work on this desktop has not started yet, but early thoughts include:
 
+- Develop menu to provide something approaching that of BunsenLabs
 - Introduce some scripts to glue components together
 - Give further thought to visual language. Explore areas like drop-shadows
   where it is challenging to achieve consistency.
@@ -998,9 +960,7 @@ This work on this desktop has not started yet, but early thoughts include:
 - Kvantum theme: KvGutterSnipe
 - Gtk theme: Adwaita
 - Icon theme: Zafiro
-- Develop menu to provide something approaching that of BunsenLabs
-- ironbar
-- https://codeberg.org/mbitsnbites/minibar
+- Use ironbar
 
 ![](assets/swatch-eeeeee.png) ![](assets/swatch-444444.png) ![](assets/swatch-eeeeee.png) ![](assets/swatch-af0000.png) ![](assets/swatch-008700.png) ![](assets/swatch-5f8700.png) ![](assets/swatch-0087af.png) ![](assets/swatch-878787.png) ![](assets/swatch-005f87.png) ![](assets/swatch-764e37.png) ![](assets/swatch-bcbcbc.png) ![](assets/swatch-d70000.png) ![](assets/swatch-d70087.png) ![](assets/swatch-8700af.png) ![](assets/swatch-d75f00.png) ![](assets/swatch-d75f00.png) ![](assets/swatch-4c7a5d.png) ![](assets/swatch-005faf.png)
 
@@ -1017,8 +977,57 @@ This work on this desktop has not started yet, but early thoughts include:
 
 # EPILOGUE
 
-## Engineering
-
 In this section, functionality and capability are explored at a deeper level.
 
-## Next steps
+## 4.1 Theming
+
+This section contains additional notes on theming. See also section 2.d.
+
+### Qt
+
+Kvantum is a theming engine for Qt Widgets. It provides a style plugin that can
+render widgets using themes defined through SVG artwork and configuration
+files. Unlike qt6ct, Kvantum is not primarily a general configuration utility.
+Its purpose is to provide the actual visual rendering of QWidgets: buttons,
+menus, scrollbars, checkboxes, tabs and other interface elements.
+
+Kvantum includes a theme manager for selecting and configuring themes. It
+offers considerably more control over the visual appearance of Qt Widgets than
+simply selecting a conventional built-in Qt style or breeze.
+
+There is another distinction worth explaining in the context of desktop
+crafting: not all Qt6 applications use the same widget and styling system.
+
+Qt6 provides two principal approaches to building graphical desktop interfaces:
+
+1. Qt Widgets (QWidgets): The traditional, imperative widget toolkit, where
+   applications are built from conventional controls such as QPushButton,
+   QLineEdit, QComboBox and QMenu.
+2. Qt Quick (QML): A more modern, declarative UI technology where interfaces
+   are described using QML and constructed from Qt Quick components such as
+   Button, TextField, Slider and Menu.
+
+They have different rendering and styling mechanisms. Kvantum, for example,
+styles Qt Widgets applications but does not provide a corresponding style for
+Qt Quick Controls.
+
+Consequently, configuring a Qt Widgets style does not guarantee that all Qt
+applications will share the same appearance.
+
+The style of Qt Quick Controls will not be covered in this book.
+
+### Universal Packaging
+
+Linux applications can also be distributed using universal packaging formats
+such as Flatpak and Snap.
+
+These formats bundle an application's dependencies, or provide access to
+defined runtimes, reducing reliance on libraries installed by the underlying
+distribution. This can make applications easier to distribute across different
+Linux distributions.
+
+However, universal packaging introduces some additional considerations when
+building a desktop. Applications may have different access to host resources,
+and their integration with desktop themes, icons, fonts and other services can
+vary.
+
