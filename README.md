@@ -43,6 +43,12 @@
     - [Window switching](#Window-switching)
     - [Conclusion](#Conclusion)
   - [3.d - Desktop Two](#3d---Desktop-Two)
+    - [Palette](#Palette)
+    - [Menu](#Menu)
+    - [Themes](#Themes)
+    - [Panel](#Panel)
+    - [Window switching](#Window-switching)
+    - [Conclusion](#Conclusion)
   - [3.d - Desktop Three](#3d---Desktop-Three)
 - [EPILOGUE](#EPILOGUE)
   - [4.1 Theming](#41-Theming)
@@ -1093,21 +1099,44 @@ will be explored in the next section.
 
 ## 3.d - Desktop Two
 
-This work on this desktop has not started yet, but early thoughts include:
+For this second desktop, a more sophisticated desktop will be created
+containing all the conveniences execpted in a daily driver.
 
-- Develop menu to provide something approaching that of BunsenLabs
-- Introduce some scripts to glue components together
-- Give further thought to visual language. Explore areas like drop-shadows
-  where it is challenging to achieve consistency.
-- Palette based on https://github.com/NLKNguyen/papercolor-theme
-- Foot theme /usr/share/foot/themes/paper-color-light
-- Compositor theme: labGutterSnipe
-- Kvantum theme: KvGutterSnipe
-- Gtk theme: Adwaita
-- Icon theme: Zafiro
-- Use ironbar
+Some supporting scripts will be introduced taking the setup beyond mere static
+configuration files. Assuming that `~/bin/` is in your `$PATH`, these can be
+installed with `make install` from the repo toplevel directory. Alternatively,
+just manually copy them to somewhere in `$PATH`. Without these scripts
+installed, the desktop will not function.
+
+All the scripts have the prefix `desktop-util-` or `desktop-pipemenu-` for easy
+for removal later, should you wish to.
+
+### Palette
+
+TODO: Palette based on https://github.com/NLKNguyen/papercolor-theme
 
 ![](assets/swatch-eeeeee.png) ![](assets/swatch-444444.png) ![](assets/swatch-eeeeee.png) ![](assets/swatch-af0000.png) ![](assets/swatch-008700.png) ![](assets/swatch-5f8700.png) ![](assets/swatch-0087af.png) ![](assets/swatch-878787.png) ![](assets/swatch-005f87.png) ![](assets/swatch-764e37.png) ![](assets/swatch-bcbcbc.png) ![](assets/swatch-d70000.png) ![](assets/swatch-d70087.png) ![](assets/swatch-8700af.png) ![](assets/swatch-d75f00.png) ![](assets/swatch-d75f00.png) ![](assets/swatch-4c7a5d.png) ![](assets/swatch-005faf.png)
+
+### Menu
+
+TODO: Develop menu to provide something approaching that of BunsenLabs
+
+### Themes
+
+TODO: Foot theme /usr/share/foot/themes/paper-color-light
+TODO: Compositor theme: labGutterSnipe
+TODO: Kvantum theme: KvGutterSnipe
+TODO: Gtk theme: Adwaita
+TODO: Icon theme: Zafiro
+TODO: Give further thought to visual language. Explore areas like drop-shadows where it is challenging to achieve consistency.
+
+### Panel
+
+TODO: Use ironbar
+
+### Window switching
+
+### Conclusion
 
 ## 3.d - Desktop Three
 
