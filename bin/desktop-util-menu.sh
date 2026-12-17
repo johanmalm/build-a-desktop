@@ -28,6 +28,10 @@ gtk-lshw.desktop
 urxvtc.desktop
 urxvt-tabbed.desktop
 xterm.desktop
+xfce4-about.desktop
+panel-preferences.desktop
+footclient.desktop
+foot-server.desktop
 rofi.desktop
 rofi-theme-selector.desktop
 EOF

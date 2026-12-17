@@ -968,7 +968,15 @@ TODO: Palette based on https://github.com/NLKNguyen/papercolor-theme
 
 ### Menu
 
-TODO: Develop menu to provide something approaching that of BunsenLabs
+For this desktop, a menu similar to that of BunsenLabs will be created.
+
+To hide any application you do not wish to see in the menu, add the filename of
+the desktop-entry to a file and pass that to `labwc-menu-generator` via the
+`-i` option.
+
+To discover the filename of a desktop entry, run `labwc-menu-generator -d` and
+you will see the name as a comment just before the item. For example,
+`<!-- xfce4-about.desktop -->` just above "About Xfce".
 
 ### Themes
 
