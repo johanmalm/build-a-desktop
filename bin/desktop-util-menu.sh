@@ -40,7 +40,7 @@ printf '%b\n' '<openbox_pipe_menu>
   <menu id="pipemeun" label="Places" execute="pipemenu-keybinds.py /home/johan/src/pipemenu-keybinds/rc.xml" />
   <separator />'
 
-labwc-menu-generator -b -I -t "${terminal}" -i "${ignore_files}"
+labwc-menu-generator -b -I -d -t "foot" -i "${ignore_files}"
 
 printf '%b\n' '<separator />
 <menu id="help" label="Help" icon="help">
