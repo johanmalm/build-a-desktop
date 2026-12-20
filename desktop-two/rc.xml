@@ -1,0 +1,189 @@
+<labwc_config>
+  <core>
+    <gap>4</gap>
+  </core>
+  <theme>
+    <name>labGutterSnipe</name>
+    <icon>zafiro</icon>
+    <titlebar>
+      <layout>icon:iconify,max,close</layout>
+      <showTitle>no</showTitle>
+    </titlebar>
+    <cornerRadius>5</cornerRadius>
+    <dropShadows>yes</dropShadows>
+    <font>
+      <name>DejaVu</name>
+      <size>9</size>
+    </font>
+    <font place="MenuHeader">
+      <name>DejaVu Mono</name>
+      <size>10</size>
+    </font>
+    <font place="MenuItem">
+      <name>DejaVu Mono</name>
+      <size>10</size>
+      <slant>normal</slant>
+      <weight>normal</weight>
+    </font>
+    <dropShadowsOnTiled>no</dropShadowsOnTiled>
+  </theme>
+  <snapping>
+    <overlay>
+      <placement>above</placement>
+    </overlay>
+  </snapping>
+  <resize>
+    <popupShow>always</popupShow>
+    <drawContents>no</drawContents>
+  </resize>
+  <desktops>
+    <names>
+      <name>1</name>
+      <name>2</name>
+      <name>3</name>
+    </names>
+  </desktops>
+  <windowSwitcher>
+    <osd style="thumbnail" />
+  </windowSwitcher>
+  <menu>
+    <showIcons>yes</showIcons>
+  </menu>
+  <keyboard>
+    <default />
+    <layoutScope>window</layoutScope>
+    <keybind key="Super_L" onRelease="true">
+      <action name="ShowMenu" menu="root-menu" />
+    </keybind>
+    <keybind key="W-Space">
+      <action name="ShowMenu" menu="root-menu" />
+    </keybind>
+    <keybind key="W-l">
+      <action name="Execute" command="swaylock -c 000000" />
+    </keybind>
+    <keybind key="W-F7">
+      <action name="Execute" command="wf-recorder --output eDP-1" />
+    </keybind>
+    <keybind key="W-F10" overrideInhibition="yes">
+      <action name="Execute" command="killall SIGINT wf-recorder" />
+    </keybind>
+    <keybind key="C-Escape">
+      <action name="Execute" command="wmenu-run" />
+    </keybind>
+    <keybind key="C-W-F12">
+      <action name="DebugToggleKeyStateIndicator" />
+    </keybind>
+    <keybind key="W-F12">
+      <action name="Debug" />
+    </keybind>
+    <keybind key="F9">
+      <action name="ToggleKeybinds" />
+    </keybind>
+    <keybind key="W-Home">
+      <action name="UnSnap" />
+    </keybind>
+    <keybind key="W-0">
+      <action name="Autoplace" policy="center" />
+    </keybind>
+    <keybind key="W-S-Left">
+      <action name="ShrinkToEdge" direction="left" />
+    </keybind>
+    <keybind key="W-S-Right">
+      <action name="GrowToEdge" direction="right" />
+    </keybind>
+    <keybind key="W-S-Up">
+      <action name="ShrinkToEdge" direction="up" />
+    </keybind>
+    <keybind key="W-S-Down">
+      <action name="GrowToEdge" direction="down" />
+    </keybind>
+    <keybind key="C-W-Left">
+      <action name="MoveToEdge" direction="left" />
+    </keybind>
+    <keybind key="C-W-Right">
+      <action name="MoveToEdge" direction="right" />
+    </keybind>
+    <keybind key="C-W-Up">
+      <action name="MoveToEdge" direction="up" />
+    </keybind>
+    <keybind key="C-W-Down">
+      <action name="MoveToEdge" direction="down" />
+    </keybind>
+    <keybind key="Print">
+      <action name="Execute">
+        <command>sh -c 'grim -g "$(slurp)"'</command>
+      </action>
+    </keybind>
+    <keybind key="XF86Suspend">
+      <action name="Execute">
+        <command>systemctl suspend</command>
+      </action>
+    </keybind>
+    <keybind key="XF86Sleep">
+      <action name="Execute">
+        <command>systemctl hibernate</command>
+      </action>
+    </keybind>
+  </keyboard>
+  <mouse>
+    <default />
+    <context name="Root">
+      <mousebind button="Left" action="Press">
+        <action name="Unfocus" />
+      </mousebind>
+    </context>
+    <context name="Top">
+      <mousebind button="Left" action="DoubleClick">
+        <action name="ToggleMaximize" direction="vertical" />
+      </mousebind>
+    </context>
+    <context name="Bottom">
+      <mousebind button="Left" action="DoubleClick">
+        <action name="ToggleMaximize" direction="vertical" />
+      </mousebind>
+    </context>
+    <context name="Left">
+      <mousebind button="Left" action="DoubleClick">
+        <action name="ToggleMaximize" direction="horizontal" />
+      </mousebind>
+    </context>
+    <context name="Right">
+      <mousebind button="Left" action="DoubleClick">
+        <action name="ToggleMaximize" direction="horizontal" />
+      </mousebind>
+    </context>
+    <context name="All">
+      <mousebind direction="W-Up" action="Scroll">
+        <action name="ZoomIn" />
+      </mousebind>
+      <mousebind direction="W-Down" action="Scroll">
+        <action name="ZoomOut" />
+      </mousebind>
+    </context>
+    <context name="Root">
+      <mousebind button="Right" action="Press">
+        <action name="ShowMenu" menu="client-list-combined-menu" />
+      </mousebind>
+      <mousebind button="Left" action="Press">
+        <action name="ShowMenu" menu="root-menu" />
+      </mousebind>
+    </context>
+    <context name="Frame">
+      <mousebind direction="W-S-Up" action="Scroll">
+        <action name="ResizeRelative" left="36%" right="36%" top="20%" bottom="20%" />
+        <action name="Autoplace" policy="center" />
+      </mousebind>
+      <mousebind direction="W-S-Down" action="Scroll">
+        <action name="ResizeRelative" left="-36%" right="-36%" top="-20%" bottom="-20%" />
+        <action name="Autoplace" policy="center" />
+      </mousebind>
+    </context>
+  </mouse>
+  <libinput>
+    <device>
+      <tapAndDrag>yes</tapAndDrag>
+      <dragLock>yes</dragLock>
+      <naturalScroll>no</naturalScroll>
+    </device>
+  </libinput>
+</labwc_config>

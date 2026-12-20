@@ -41,40 +41,42 @@ printf '%b\n' '<openbox_pipe_menu>
   <item label="Terminal" name.action="Execute" command.action="foot" icon="utilities-terminal" />
   <item label="File Manager" name.action="Execute" command.action="pcmanfm-qt" icon="system-file-manager" />
   <item label="Tweaks" name.action="Execute" command.action="labwc-tweaks" icon="configure" />
-  <menu id="pipemeun" label="Places" execute="pipemenu-keybinds.py /home/johan/src/pipemenu-keybinds/rc.xml" />
   <separator />'
 
 labwc-menu-generator -b -I -d -t "foot" -i "${ignore_files}"
 
 printf '%b\n' '<separator />
-<menu id="help" label="Help" icon="help">
-  <separator label="Online Help" />
+  <menu id="keybinds" label="Keybinds" execute="desktop-pipemenu-keybinds.py" icon="preferences-desktop-keyboard" />
+  <menu id="places" label="Places" execute="desktop-pipemenu-places.py" icon="folder" />
 
-  <item label="labwc.github.io" icon="applications-development-web">
-    <action name="Execute"><command><![CDATA[firefox https://labwc.github.io]]></command></action>
-  </item>
+  <separator />
 
-  <separator label="Man Pages" />
+  <menu id="help" label="Help" icon="help">
+    <item label="labwc.github.io" icon="applications-development-web">
+      <action name="Execute"><command><![CDATA[firefox https://labwc.github.io]]></command></action>
+    </item>
 
-  <item label="labwc(1)" icon="deepin-manual">
-    <action name="Execute"><command>foot -e man 1 labwc</command></action>
-  </item>
-  <item label="labwc-config(5)" icon="deepin-manual">
-    <action name="Execute" command="foot -e man 5 labwc-config" />
-  </item>
-  <item label="labwc-theme(5)" icon="deepin-manual">
-    <action name="Execute" command="foot -e man 5 labwc-theme" />
-  </item>
-  <item label="labwc-menu(5)" icon="deepin-manual">
-    <action name="Execute" command="foot -e man 5 labwc-menu" />
-  </item>
-  <item label="labwc-actions(5)" icon="deepin-manual">
-    <action name="Execute" command="foot -e man 5 labwc-actions" />
-  </item>
-  <item label="labnag(1)" icon="deepin-manual">
-    <action name="Execute" command="foot -e man 1 labnag" />
-  </item>
-</menu>
+    <separator label="Man Pages" />
+
+    <item label="labwc(1)" icon="deepin-manual">
+      <action name="Execute"><command>foot -e man 1 labwc</command></action>
+    </item>
+    <item label="labwc-config(5)" icon="deepin-manual">
+      <action name="Execute" command="foot -e man 5 labwc-config" />
+    </item>
+    <item label="labwc-theme(5)" icon="deepin-manual">
+      <action name="Execute" command="foot -e man 5 labwc-theme" />
+    </item>
+    <item label="labwc-menu(5)" icon="deepin-manual">
+      <action name="Execute" command="foot -e man 5 labwc-menu" />
+    </item>
+    <item label="labwc-actions(5)" icon="deepin-manual">
+      <action name="Execute" command="foot -e man 5 labwc-actions" />
+    </item>
+    <item label="labnag(1)" icon="deepin-manual">
+      <action name="Execute" command="foot -e man 1 labnag" />
+    </item>
+  </menu>
 
   <menu id="Preferences" label="Preferences" icon="applications-engineering">
     <item label="Edit rc.xml" name.action="Execute" command.action="featherpad ~/.config/labwc/rc.xml" icon="text-x-generic" />
@@ -86,12 +88,7 @@ printf '%b\n' '<separator />
       <action name="Reconfigure" />
     </item>
     <item label="Exit" icon="application-exit">
-      <action name="If">
-        <prompt message="Do you really want to exit the compositor?" />
-        <then>
-          <action name="Exit" />
-        </then>
-      </action>
+      <action name="Exit" />
     </item>
   </menu>
 

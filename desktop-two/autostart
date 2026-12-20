@@ -1,0 +1,6 @@
+if [ -r ~/.cache/desktop/wallrc ]; then
+	. ~/.cache/desktop/wallrc
+	swaybg -i "$IMAGE" &
+fi
+
+ironbar &

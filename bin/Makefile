@@ -1,6 +1,8 @@
 include ../Makefile.inc
 
 SCRIPTS = \
+	desktop-pipemenu-places.py \
+	desktop-pipemenu-keybinds.py \
 	desktop-util-menu.sh
 
 all:

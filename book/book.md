@@ -948,17 +948,22 @@ will be explored in the next section.
 
 ## 3.d - Desktop Two
 
-For this second desktop, a more sophisticated desktop will be created
-containing all the conveniences execpted in a daily driver.
+For this second desktop, a more sophisticated approach will be taken to create
+a product containing all the conveniences execpted in a daily driver.
 
 Some supporting scripts will be introduced taking the setup beyond mere static
-configuration files. Assuming that `~/bin/` is in your `$PATH`, these can be
-installed with `make install` from the repo toplevel directory. Alternatively,
-just manually copy them to somewhere in `$PATH`. Without these scripts
-installed, the desktop will not function.
+configuration files. To get started on this, take the following steps:
 
-All the scripts have the prefix `desktop-util-` or `desktop-pipemenu-` for easy
-for removal later, should you wish to.
+1. Create directory `~/bin/`
+2. Ensure it is in the `$PATH` environment variable by adding
+   `PATH=$HOME/bin:$PATH` to `~/.bash_profile` (or whatever is the preferred
+   approach on your Operating System.
+3. Run `make install` from the top directory of the `build-a-desktop`
+   repository. This will install all the files of the repo's `bin/` directory
+   so that they can be run from the command line.
+
+All the scripts have the prefix `desktop-util-`, `desktop-pipemenu-`, and
+`desktop-{two,three...}` for ease of removal later, should that be desired.
 
 ### Palette
 
